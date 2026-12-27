@@ -106,3 +106,11 @@ axe 在关闭动画偏好的上下文（`reduced_motion='reduce'`）中运行，
 - 没有给资料的内容（真实获奖、客户、评价、学校名称、社交账号、照片）没有编造；代码里也没有评分、客户数、统计接口。
 - 两个示例手记的日期、项目的年份/状态均为示例元数据；上线前替换。
 - 站点无后端、无表单、无 Cookie / localStorage 除主题偏好 `es-theme`；联系为 `mailto:`，在任何地方都不存在「假提交成功」。
+
+## 6. 部署上线复核（2026-12-27）
+
+- GitHub 仓库 `EvernightSky/evernightSky.github.io` 的 `main` 已推送站点（首次部署 commit `15a9f4e9cee4119a9ca681de260d242e682812a37b19be4c63a105f63917f36c`）；推送后的 GitHub Pages build 状态为 `built`、`error` 为 null（42 秒完成）。仓库的 GitHub Pages Source 为 `main` / 根目录，`https://evernightsky.github.io/` 强制 HTTPS。
+- 通过匿名 HTTPS 获取全部 37 个对外公共文件（8 个 HTML、6 个 woff2、4 份字体许可文本、7 张 OG JPG、CSS/JS、5 个图标、颗粒纹理、feed/sitemap/robots/manifest）：全部 HTTP 200，字节逐一与本地已提交文件相同。robots、sitemap、feed、canonical 与 OG URL 均使用 `https://evernightsky.github.io`。
+- 请求不存在的地址得到 HTTP 404，响应体与自定义 `404.html` 完全一致（标题「404 · 星图之外｜长夜临空」，主句「这颗星还没有被点亮。」）。
+- 用 Microsoft Edge（Playwright 无头，reduced motion）对线上做 7 个上下文的部署抽检：首页 1440 深色 / 360 浅色、`/about/` 768 深色、`/work/yixiaoshi/` 360 浅色、`/notes/why-this-site/` 1440 浅色、`/404.html` 360 深色，以及一个不存在的地址。正常页面的 HTTP 状态均为 200，0 console error、0 page error、0 失败请求；6 个字体面 loaded，图片无破损，`scrollWidth` 等于视口宽度，`data-ready=true`。在桌面首页点击主题按钮后 `data-theme=light` 且 `localStorage['es-theme']=light`；在「一小时」页点击开始后倒计时从 25:00 变为 24:59、状态「正在计时」。不存在的地址按预期 404，并产生浏览器对文档 404 的唯一一条资源加载日志——这是对 404 响应的正常记录，不是脚本错误。
+- 这是部署后的抽样上线复核，不等同于重跑前述全部 406 项静态审计、48 个响应式上下文、32 个 axe 上下文、3076 条像素对比度采样或 104 项交互断言；也没有在线跑 Lighthouse，Lighthouse 的未取得分数与适用范围见上一节。
