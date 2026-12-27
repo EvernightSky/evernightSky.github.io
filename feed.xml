@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>夜航手记 · 长夜临空</title>
+    <link>https://evernightsky.github.io/</link>
+    <description>关于网页、排版，还有社团里学到的那些小事。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 26 Dec 2026 12:00:00 +0800</lastBuildDate>
+    <atom:link href="https://evernightsky.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>为什么是今晚，为什么是星空</title>
+      <link>https://evernightsky.github.io/notes/why-this-site/</link>
+      <guid isPermaLink="true">https://evernightsky.github.io/notes/why-this-site/</guid>
+      <description>这个站为什么长成这样：从名字、颜色，到一张可以点的星图。</description>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 +0800</pubDate>
+      <category>设计手记</category>
+    </item>
+    <item>
+      <title>一张招新海报，怎样让人停下来</title>
+      <link>https://evernightsky.github.io/notes/a-poster-three-meters/</link>
+      <guid isPermaLink="true">https://evernightsky.github.io/notes/a-poster-three-meters/</guid>
+      <description>把消息贴到墙上，然后退后三米。字太少会空，字太多没人看——我改了三遍招新海报学到的事。</description>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0800</pubDate>
+      <category>排版笔记</category>
+    </item>
+  </channel>
+</rss>

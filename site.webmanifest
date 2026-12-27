@@ -1,0 +1,25 @@
+{
+  "name": "夜航观测手记 · EvernightSky",
+  "short_name": "夜航手记",
+  "description": "长夜临空（EvernightSky）的个人主页：上海高二在读，记录课后的小项目、学校社团，还有一些还没想明白的问题。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070B15",
+  "theme_color": "#070B15",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

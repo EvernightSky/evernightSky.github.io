@@ -1,0 +1,35 @@
+<main id="main" class="notfound" tabindex="-1">
+  <div class="wrap notfound__grid">
+    <div class="notfound__text">
+      <p class="eyebrow"><span class="eyebrow__tag">404 / OFF THE CHART</span><span>星图之外</span></p>
+      <h1 class="notfound__title">这颗星<br>还没有被点亮。</h1>
+      <p class="notfound__lede">你要找的页面不在这里。可能链接写错了，也可能它还在做。</p>
+      <div class="notfound__actions">
+        <a class="btn btn--primary" href="{{base}}/">回到首页</a>
+        <a class="linkline" href="{{base}}/#work">看看观测记录<span aria-hidden="true">↘</span></a>
+      </div>
+    </div>
+    <div class="notfound__art" aria-hidden="true">
+      <svg viewBox="0 0 400 400" focusable="false">
+        <g class="chart__rotor">
+          <circle cx="200" cy="200" r="168" class="chart__ring"/>
+          <circle cx="200" cy="200" r="138" class="chart__ring chart__ring--dashed"/>
+          <circle cx="200" cy="200" r="96" class="chart__ring chart__ring--inner"/>
+          <path d="M200 20v22M380 200h-22M200 380v-22M20 200h22" class="chart__cardinal-tick"/>
+        </g>
+        <path class="chart__constellation" d="M103 246 164 166 238 226 292 178"/>
+        <circle cx="103" cy="246" r="3.5" class="chart__star-core" opacity=".55"/>
+        <circle cx="164" cy="166" r="3.5" class="chart__star-core" opacity=".55"/>
+        <circle cx="292" cy="178" r="3.5" class="chart__star-core" opacity=".55"/>
+        <circle cx="238" cy="226" r="15" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="2 5"/>
+        <text x="238" y="234" text-anchor="middle" class="chart__unknown">?</text>
+        <path d="M312 72l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="currentColor" opacity=".35"/>
+        <path d="M78 320l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor" opacity=".3"/>
+        <text x="28" y="38" class="chart__coord">ERR / 404</text>
+        <text x="372" y="38" text-anchor="end" class="chart__coord">NOT IN THE LOG</text>
+        <text x="28" y="372" class="chart__coord">31.23° N</text>
+        <text x="372" y="372" text-anchor="end" class="chart__coord">121.47° E</text>
+      </svg>
+    </div>
+  </div>
+</main>

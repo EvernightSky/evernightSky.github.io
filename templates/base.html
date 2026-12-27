@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page_title}}</title>
+<meta name="description" content="{{meta_description}}">
+<meta name="author" content="长夜临空">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#070b15">
+<meta name="generator" content="EvernightSky static site">
+{{head_extra}}
+<link rel="icon" href="{{base}}/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{base}}/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{base}}/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="{{base}}/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="夜航手记 · RSS" href="{{base}}/feed.xml">
+<link rel="stylesheet" href="{{base}}/assets/css/site.css">
+<noscript><style>.timer-demo__actions,.timer-demo__hint,.mock-chip--dark{display:none !important}</style></noscript>
+{{preload}}
+<script>{{boot_script}}</script>
+</head>
+<body class="{{body_class}}">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<noscript><p class="noscript-note" role="note">JavaScript 已关闭：主题切换与「一小时」示例计时器暂不可用，页面其余内容仍可阅读。</p></noscript>
+{{atmosphere}}
+{{header}}
+{{main}}
+{{footer}}
+<script src="{{base}}/assets/js/site.js" defer></script>
+<script>window.addEventListener('load',function(){if(!document.documentElement.hasAttribute('data-ready'))document.documentElement.classList.remove('js');});</script>
+</body>
+</html>

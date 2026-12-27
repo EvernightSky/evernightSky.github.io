@@ -1,0 +1,20 @@
+<main id="main" class="entry entry--work" tabindex="-1">
+  <div class="wrap"><nav class="crumbs" aria-label="面包屑"><a href="{{base}}/"><span aria-hidden="true">←</span> 首页</a><span aria-hidden="true">/</span><a href="{{base}}/#work">观测记录</a><span aria-hidden="true">/</span><span aria-current="page">{{title}}</span></nav></div>
+  <header class="entry-hero wrap">
+    <p class="eyebrow"><span class="eyebrow__tag">FIELD LOG — {{number}}</span><span aria-hidden="true">/</span><span>{{kicker}}</span>{{sample_tag}}</p>
+    <h1 class="entry-title">{{title}}<span class="entry-title__sub">{{subtitle}}</span></h1>
+    <div class="entry-hero__grid">
+      <p class="entry-deck">{{deck}}</p>
+      <dl class="facts">{{facts}}</dl>
+    </div>
+  </header>
+  {{sample_banner}}
+  <div class="wrap"><figure class="specimen">{{specimen}}<figcaption>{{visual_caption}}</figcaption></figure></div>
+  <div class="wrap entry-layout">
+{{toc}}
+    <article class="prose">
+{{body}}
+    </article>
+  </div>
+  <div class="wrap"><footer class="entry-footer"><nav class="entry-pager" aria-label="同系列项目">{{pager}}</nav><p class="entry-footer__back"><a href="{{base}}/#work"><span aria-hidden="true">←</span> 回到全部观测记录</a></p></footer></div>
+</main>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾光：校园失物招领板 — 观测记录 01 | 长夜临空</title>
+<meta name="description" content="「拾光」是设想中的校园失物招领页面：用更少的信息把丢了东西的人和捡到东西的人连起来。包含概念说明、界面草图与仍未解决的问题。">
+<meta name="author" content="长夜临空">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#070b15">
+<meta name="generator" content="EvernightSky static site">
+<link rel="canonical" href="https://evernightsky.github.io/work/shiguang/">
+<meta property="og:site_name" content="夜航观测手记 · EvernightSky">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="article">
+<meta property="og:title" content="拾光 · 校园失物招领板">
+<meta property="og:description" content="「拾光」是设想中的校园失物招领页面：用更少的信息把丢了东西的人和捡到东西的人连起来。包含概念说明、界面草图与仍未解决的问题。">
+<meta property="og:url" content="https://evernightsky.github.io/work/shiguang/">
+<meta property="og:image" content="https://evernightsky.github.io/assets/og/work-shiguang.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="拾光「校园失物招领板」的分享图：深墨蓝夜色上的标题与简介，右侧是一张原创界面草图（不是截图）。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="拾光 · 校园失物招领板">
+<meta name="twitter:description" content="「拾光」是设想中的校园失物招领页面：用更少的信息把丢了东西的人和捡到东西的人连起来。包含概念说明、界面草图与仍未解决的问题。">
+<meta name="twitter:image" content="https://evernightsky.github.io/assets/og/work-shiguang.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://evernightsky.github.io/work/shiguang/#entry","name":"拾光：校园失物招领板","headline":"拾光：校园失物招领板","url":"https://evernightsky.github.io/work/shiguang/","description":"「拾光」是设想中的校园失物招领页面：用更少的信息把丢了东西的人和捡到东西的人连起来。包含概念说明、界面草图与仍未解决的问题。","inLanguage":"zh-CN","creator":{"@id":"https://evernightsky.github.io/about/#person"},"image":"https://evernightsky.github.io/assets/og/work-shiguang.jpg","genre":"校园工具 · 网页","creativeWorkStatus":"概念草案"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://evernightsky.github.io/"},{"@type":"ListItem","position":2,"name":"观测记录","item":"https://evernightsky.github.io/#work"},{"@type":"ListItem","position":3,"name":"拾光","item":"https://evernightsky.github.io/work/shiguang/"}]}</script>
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="夜航手记 · RSS" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<noscript><style>.timer-demo__actions,.timer-demo__hint,.mock-chip--dark{display:none !important}</style></noscript>
+<link rel="preload" href="/assets/fonts/noto-serif-sc-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('es-theme');if(t==='light'||t==='night'){d.dataset.theme=t;}}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<noscript><p class="noscript-note" role="note">JavaScript 已关闭：主题切换与「一小时」示例计时器暂不可用，页面其余内容仍可阅读。</p></noscript>
+<div class="atmosphere" aria-hidden="true"><canvas class="atmosphere__stars"></canvas></div>
+<header class="site-header wrap">
+  <a class="brand" href="/" aria-label="长夜临空 — 回到首页"><svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width=".8"/><path fill="currentColor" d="M12 1.4C13 6.8 17.2 11 22.6 12 17.2 13 13 17.2 12 22.6 11 17.2 6.8 13 1.4 12 6.8 11 11 6.8 12 1.4Z"/></svg><span class="brand__name">长夜临空</span><span class="brand__latin" lang="en">EVERNIGHTSKY</span></a>
+  <div class="site-header__right">
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/#work" class="is-active">观测记录<span class="site-nav__en" lang="en" aria-hidden="true">LOG</span></a>
+      <a href="/#notes">夜航手记<span class="site-nav__en" lang="en" aria-hidden="true">NOTES</span></a>
+      <a href="/about/">关于<span class="site-nav__en" lang="en" aria-hidden="true">ABOUT</span></a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.3A8.3 8.3 0 0 1 9.7 3.8 8.6 8.6 0 1 0 20.2 14.3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4 7 7M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="main" class="entry entry--work" tabindex="-1">
+  <div class="wrap"><nav class="crumbs" aria-label="面包屑"><a href="/"><span aria-hidden="true">←</span> 首页</a><span aria-hidden="true">/</span><a href="/#work">观测记录</a><span aria-hidden="true">/</span><span aria-current="page">拾光</span></nav></div>
+  <header class="entry-hero wrap">
+    <p class="eyebrow"><span class="eyebrow__tag">FIELD LOG — 01</span><span aria-hidden="true">/</span><span>校园工具 · 网页</span><span class="tag tag--sample">示例内容</span></p>
+    <h1 class="entry-title">拾光<span class="entry-title__sub">校园失物招领板</span></h1>
+    <div class="entry-hero__grid">
+      <p class="entry-deck">在校园里，丢了东西的人不知道去哪里问，捡到东西的人又不知道交给谁。「拾光」想把这两句话放进同一个页面：丢了什么、在哪捡到、怎么确认。</p>
+      <dl class="facts"><div><dt>类型</dt><dd>校园工具 · 网页</dd></div>
+<div><dt>角色</dt><dd>概念 / 界面 / 前端</dd></div>
+<div><dt>时间</dt><dd>2026.11</dd></div>
+<div><dt>状态</dt><dd>概念草案（示例）</dd></div></dl>
+    </div>
+  </header>
+  <div class="wrap"><aside class="sample-banner" role="note" aria-label="关于示例内容"><span class="sample-banner__k">示例内容</span><p>这是一个示例项目：学校、人物、招领点与界面草图里的信息均为设想，没有对应的已上线产品。界面草图由 HTML 与 CSS 原创绘制，不是真实截图。</p></aside></div>
+  <div class="wrap"><figure class="specimen"><div class="mock mock-board" role="img" aria-label="「拾光」校园失物招领板的界面草图：顶部写着「丢了东西？从下面找找。」；下方有三条示例信息——11 月 18 日在三楼自习室捡到的蓝色保温杯，杯盖贴着星星贴纸；11 月 17 日在操场看台捡到的校园卡，卡套里夹着蓝色票根；11 月 15 日在食堂门口捡到的深绿色折叠伞，已经回家。">
+  <div class="mock-board__top">
+    <p class="mock-board__brand"><span class="mock-star" aria-hidden="true">✦</span><span>拾光<small>校园失物招领板</small></span></p>
+    <span class="mock-chip">界面草图 · 示例数据</span>
+  </div>
+  <div class="mock-board__intro">
+    <p class="mock-board__question">丢了东西？<br>从下面找找。</p>
+    <div class="mock-board__tabs" aria-hidden="true">
+      <span class="is-on">全部 <b>6</b></span><span>待认领 <b>4</b></span><span>已回家 <b>2</b></span>
+    </div>
+  </div>
+  <div class="mock-board__grid">
+    <article class="found-card">
+      <div class="found-card__top"><span class="found-card__status">待认领</span><span class="found-card__no">NO. 018</span></div>
+      <div class="found-card__art" aria-hidden="true">
+        <svg viewBox="0 0 120 92" width="120" height="92" focusable="false">
+          <ellipse cx="60" cy="81" rx="25" ry="4" fill="#1B2633" opacity=".09"/>
+          <path d="M79 40c18 1 18 26 0 29" fill="none" stroke="#6B94A6" stroke-width="6" stroke-linecap="round"/>
+          <rect x="40" y="26" width="40" height="50" rx="6" fill="#7195A6"/>
+          <rect x="36" y="20" width="48" height="13" rx="4" fill="#263B4D"/>
+          <path d="M60 37l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#F3D69B"/>
+          <path d="M45 30v42" stroke="#9ABAC9" stroke-width="2" opacity=".55" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="found-card__name">蓝色保温杯</h3>
+      <p class="found-card__place"><span>11.18</span> 三楼自习室</p>
+      <p class="found-card__clue"><span>辨认特征</span>杯盖贴着一枚星星贴纸</p>
+    </article>
+    <article class="found-card">
+      <div class="found-card__top"><span class="found-card__status">待认领</span><span class="found-card__no">NO. 017</span></div>
+      <div class="found-card__art" aria-hidden="true">
+        <svg viewBox="0 0 120 92" width="120" height="92" focusable="false">
+          <g transform="rotate(-7 62 48)">
+            <rect x="30" y="20" width="68" height="44" rx="6" fill="#F7F1E4" stroke="#1B2633" stroke-width="1.5"/>
+            <rect x="36" y="28" width="22" height="26" rx="2" fill="#8CA9B4"/>
+            <circle cx="47" cy="39" r="5" fill="#F7F1E4" opacity=".9"/>
+            <path d="M41 53c2-6 10-6 12 0" fill="#F7F1E4" opacity=".9"/>
+            <path d="M63 32h25M63 38h20M63 44h25" stroke="#1B2633" stroke-width="1.5" opacity=".45" stroke-linecap="round"/>
+            <rect x="68" y="49" width="24" height="18" rx="2" fill="#C45731" transform="rotate(8 80 58)"/>
+            <rect x="76" y="56" width="16" height="14" rx="2" fill="#F7F1E4" transform="rotate(8 80 58)" opacity=".85"/>
+          </g>
+        </svg>
+      </div>
+      <h3 class="found-card__name">校园卡</h3>
+      <p class="found-card__place"><span>11.17</span> 操场看台</p>
+      <p class="found-card__clue"><span>辨认特征</span>卡套里夹着一张蓝色票根</p>
+    </article>
+    <article class="found-card found-card--home">
+      <div class="found-card__top"><span class="found-card__status">已回家</span><span class="found-card__no">NO. 015</span></div>
+      <div class="found-card__art" aria-hidden="true">
+        <svg viewBox="0 0 120 92" width="120" height="92" focusable="false">
+          <path d="M26 60c7-26 17-39 30-39s23 13 30 39" fill="#3D6154"/>
+          <path d="M56 21c8 0 18 13 25 39H31c7-26 17-39 25-39z" fill="#4F7565"/>
+          <path d="M56 60v13c0 8-10 8-10 1" fill="none" stroke="#263B4D" stroke-width="4" stroke-linecap="round"/>
+          <path d="M56 21v39" stroke="#1B2633" stroke-width="1.5" opacity=".3" stroke-dasharray="2 4"/>
+          <path d="M23 60h66" stroke="#263B4D" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3 class="found-card__name">折叠伞</h3>
+      <p class="found-card__place"><span>11.15</span> 食堂门口</p>
+      <p class="found-card__clue"><span>辨认特征</span>深绿色，伞柄有一点掉漆</p>
+    </article>
+  </div>
+  <div class="mock-board__foot"><span>说对特征，到学生处值班老师处认领。</span><span class="mock-board__hand">— 拾光 · 示例</span></div>
+</div><figcaption>图 01 · 「拾光」首页的界面草图。全部由 HTML 与 CSS 绘制；文字与数字都是示例，不是真实截图。</figcaption></figure></div>
+  <div class="wrap entry-layout">
+<nav class="toc" aria-label="本页目录">
+  <p class="toc__label"><span>IN THIS ENTRY</span>本页目录</p>
+  <ol class="toc__list">
+    <li><a href="#start"><span class="toc__num">01</span><span>从一张被雨打湿的寻物启事开始</span></a></li>
+    <li><a href="#matching"><span class="toc__num">02</span><span>先想清楚：谁和谁在这里相遇</span></a></li>
+    <li><a href="#sketch"><span class="toc__num">03</span><span>界面草图里，我在意的那几处</span></a></li>
+    <li><a href="#next"><span class="toc__num">04</span><span>结果？先诚实地说，它还是一张草图</span></a></li>
+  </ol>
+</nav>
+    <article class="prose">
+    <section class="chapter" aria-labelledby="start">
+      <p class="chapter__no" aria-hidden="true">01</p>
+      <h2 id="start">从一张被雨打湿的寻物启事开始</h2>
+      <p class="lead">上个月午休，我在楼梯口看到一张贴在公告栏角落的寻物启事：找一只蓝色的保温杯，纸张被雨从边上打湿了。我盯着看了几秒，忽然发现我只知道「有人丢了杯子」，却不知道捡到的人该把它交给谁。</p>
+      <p>宿舍楼下有失物招领处，班级群也偶尔有人发消息，但两边的信息对不上。丢的人在每个群里问一遍，捡到的人把东西放在学生处，然后等。我把这件事记在手机备忘录里，标题只写了两个字：「拾光」。</p>
+      <p>它不是一款已经上线的产品，只是我花了几晚做出来的一版概念草案和界面草图。这个页面把它为什么这样设计、以及现在做到哪一步写下来。</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="matching">
+      <p class="chapter__no" aria-hidden="true">02</p>
+      <h2 id="matching">先想清楚：谁和谁在这里相遇</h2>
+      <p>我一开始的想法很多：积分、排行榜、失物照片、实时聊天。画到第三版时我发现，我把一个「找人问东西」的问题，做成了一整套要运营的系统。对一所中学来说，没有人会每天维护这些。</p>
+      <p>所以我退回去，只问一个更小的问题：<strong>怎样让捡到东西的人花三十秒发一条信息，再让丢了东西的人花三十秒确认是不是自己的？</strong></p>
+      <p>答案是三件事：</p>
+      <ul class="prose-list">
+        <li><strong>一条招领信息只说四样东西。</strong>什么时候、在哪里捡到，是什么，还有一个别人能对上号的细节。比如「杯盖贴着星星贴纸」比「蓝色保温杯」有用得多。</li>
+        <li><strong>不公开照片和联系方式。</strong>照片容易被冒领，手机号更不应该贴在公开页面上。页面上只留一句「到学生处找值班老师，说对特征再领取」。</li>
+        <li><strong>没有账号，也没有聊天。</strong>发布一条信息只需要填一张小表；到期没人认领，就自动从「待认领」里折叠起来。不做私信，也不做已读回执。</li>
+      </ul>
+      <blockquote class="pullquote"><p>不是把功能砍掉，而是把不需要我维护的东西，一开始就不放进来。</p></blockquote>
+      <p>这里要说明：招领点和老师均由学生处负责（示例设定），网站只整理信息，不替任何人做担保。</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="sketch">
+      <p class="chapter__no" aria-hidden="true">03</p>
+      <h2 id="sketch">界面草图里，我在意的那几处</h2>
+      <p>草图画在一张方格纸上，后来才用 HTML 和 CSS 重做了一遍。上面那张「图 01」就是它现在的样子。</p>
+      <p>最上面不是校徽和大标题，而是一行可以直接读懂的话：「丢了东西？从下面找找。」接着是「全部 / 待认领 / 已回家」三个筛选项。筛选项后面有数量，但数字只是演示用的，没有「已有 1,024 位同学使用」这种吓人的成绩单。</p>
+      <p>每条信息做成一张可以扫过去的纸条：左边是状态，中间是物品和地点，右边只有一个箭头。物品名用较大的字，辨认细节单独放一行，前面用橙色小小地标一句「辨认特征」。橙色在这里只有一种意思：<strong>这里需要你留意</strong>。页面上其他东西都是墨蓝和米白。</p>
+      <p>「已回家」的信息不删掉。它被放到下面，变成一条很轻的记录，让来晚一步的人看见：这里确实有东西被领走了。</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="next">
+      <p class="chapter__no" aria-hidden="true">04</p>
+      <h2 id="next">结果？先诚实地说，它还是一张草图</h2>
+      <p>这一版只做到界面草图：没有后端，没有学校授权，也没有真实数据。所以我不写「已经帮助了多少位同学」，那会是我编的。</p>
+      <p>接下来想做的不是继续加功能，而是找学生会和值班老师聊十分钟，问清楚三件事：现在最常见的失物是什么、丢失的信息通常发给谁、认领时最常卡在哪一步。如果对方的回答和我猜的不一样，这张草图就应该改。</p>
+      <p>在那之前，我最想守住的是这一点：这个站很小，但每一个字都对应一个真实会被问到的问题。</p>
+      <div class="note-box">
+        <p class="note-box__label">相关链接</p>
+        <p>没有独立上线页面（状态：概念草案）。可以接着读设计手记 <a href="/notes/why-this-site/">《为什么是今晚，为什么是星空》</a>，或者到 <a href="/about/#contact">关于页</a> 写信说说你的学校怎么做失物招领。</p>
+      </div>
+    </section>
+
+    </article>
+  </div>
+  <div class="wrap"><footer class="entry-footer"><nav class="entry-pager" aria-label="同系列项目"><a class="pager-link pager-link--next" href="/work/wanfeng/"><span class="pager-link__label">02 · 下一条记录 →</span><span class="pager-link__title">晚风放映</span></a></nav><p class="entry-footer__back"><a href="/#work"><span aria-hidden="true">←</span> 回到全部观测记录</a></p></footer></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div>
+        <p class="site-footer__word">长夜临空<span class="site-footer__star" aria-hidden="true">✦</span></p>
+        <p class="site-footer__en" lang="en">EVERNIGHTSKY — THE NIGHT LOG</p>
+        <p class="site-footer__tag">一个上海高二学生的观测手记。<br>记录课后的小项目、学校社团，和还在想的问题。</p>
+      </div>
+      <div>
+        <p class="site-footer__label">INDEX / 目录</p>
+        <nav class="site-footer__nav" aria-label="页脚导航"><a href="/#work">观测记录</a><a href="/#notes">夜航手记</a><a href="/about/">关于我</a><a href="/feed.xml">RSS 订阅</a></nav>
+      </div>
+      <div>
+        <p class="site-footer__label">CONTACT / 写信</p>
+        <a class="site-footer__mail" href="mailto:hello@example.com">hello@example.com</a>
+        <p class="site-footer__note">示例邮箱 · 发布前请替换</p>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 长夜临空 · EvernightSky</p>
+      <p><span>纯静态手写页面，没有跟踪脚本。</span> <a href="#main">回到顶部 ↑</a></p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script>window.addEventListener('load',function(){if(!document.documentElement.hasAttribute('data-ready'))document.documentElement.classList.remove('js');});</script>
+</body>
+</html>

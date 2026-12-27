@@ -1,0 +1,28 @@
+<div class="timer-demo" data-timer data-state="idle">
+  <div class="timer-demo__top">
+    <p class="timer-demo__label"><span class="mock-star" aria-hidden="true">✦</span>一小时<small>ONE HOUR · FOCUS 25</small></p>
+    <span class="mock-chip mock-chip--dark">可在本页运行</span>
+  </div>
+  <div class="timer-demo__main">
+    <div class="timer-demo__dial">
+      <svg viewBox="0 0 260 260" width="260" height="260" aria-hidden="true" focusable="false">
+        <circle cx="130" cy="130" r="124" class="timer-demo__ticks"/>
+        <circle cx="130" cy="130" r="112" class="timer-demo__ring-bg"/>
+        <circle cx="130" cy="130" r="112" class="timer-demo__ring-fg" data-timer-ring/>
+      </svg>
+      <div class="timer-demo__readout">
+        <span class="timer-demo__time" data-timer-time role="timer" aria-label="剩余时间">25:00</span>
+        <span class="timer-demo__state" data-timer-state role="status" aria-live="polite">准备好了吗</span>
+      </div>
+    </div>
+    <div class="timer-demo__side">
+      <p class="timer-demo__quote">“现在开始。<br>25 分钟以后再说。”</p>
+      <p class="timer-demo__desc">一个 25 分钟的小圆环。没有任务名，没有榜单，也不会替你发通知。</p>
+      <div class="timer-demo__actions">
+        <button class="btn btn--solid" type="button" data-timer-toggle>开始 25 分钟</button>
+        <button class="btn btn--quiet" type="button" data-timer-reset>重置</button>
+      </div>
+      <p class="timer-demo__hint">按 Tab 键走到按钮，空格或回车可以操作。切到别的标签页，计时也会继续走。</p>
+    </div>
+  </div>
+</div>

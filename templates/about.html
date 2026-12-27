@@ -1,0 +1,88 @@
+<main id="main" class="about-page" tabindex="-1">
+  <header class="about-hero wrap">
+    <p class="eyebrow"><span class="eyebrow__tag">ABOUT / 关于</span><span aria-hidden="true">/</span><span>长夜临空 · EvernightSky</span></p>
+    <h1>关于我，<br>和这个站。</h1>
+    <p class="about-hero__lede">我是长夜临空，也常用 EvernightSky 这个名字。上海，高二在读。</p>
+  </header>
+
+  <div class="wrap about-layout">
+    <article class="about-body prose">
+      <section class="chapter" aria-labelledby="whoami">
+        <p class="chapter__no" aria-hidden="true">01</p>
+        <h2 id="whoami">先认识一下</h2>
+        <p class="lead">白天，我是一名普通的高二学生，和时间表、试卷、课间十分钟打交道。晚上，如果作业写完了，我会打开编辑器，把白天想到的小东西做出来：一个失物招领页面、一张放映单、一个计时器。</p>
+        <p>我还在学。很多决定都是边做边改，所以这个站上的项目也都写明了它们现在到哪一步：想法、概念草案，还是已经能用。</p>
+        <p>除了代码，我也在做学校里的事。比如给一个叫「晚风放映」的电影社排放映单、做招新海报——在里面，我学到怎么把一件小事讲清楚。</p>
+      </section>
+
+      <section class="chapter" aria-labelledby="name-story">
+        <p class="chapter__no" aria-hidden="true">02</p>
+        <h2 id="name-story">为什么叫长夜临空</h2>
+        <p>这是我给自己取的名字。没有很复杂的典故，只是喜欢「夜很深，天很远，而我还在看着」的感觉。英文名 EvernightSky 是它的延伸。</p>
+        <p>我算不上天文爱好者，只是觉得夜是一段没有人催的时间。这个站叫「夜航观测手记」，也是同一个意思。</p>
+      </section>
+
+      <section class="chapter" aria-labelledby="what">
+        <p class="chapter__no" aria-hidden="true">03</p>
+        <h2 id="what">这里会有什么</h2>
+        <ul class="prose-list">
+          <li><strong>观测记录。</strong>最近在做的小项目，和学校社团里的事。每一篇都写清楚为什么做、我做了什么、做到哪一步。<a href="{{base}}/#work">从最近的三条开始看</a>。</li>
+          <li><strong>夜航手记。</strong>在做的过程中想到的，篇幅大约三到五分钟。写得不好也算一次记录。</li>
+          <li><strong>没有的东西。</strong>获奖清单、客户名字、用户数，或者任何我没做过的事。等有了真的，再写。</li>
+        </ul>
+      </section>
+
+      <section class="chapter" aria-labelledby="say-hi">
+        <p class="chapter__no" aria-hidden="true">04</p>
+        <h2 id="say-hi">想聊点什么</h2>
+        <p>如果你对网页设计、排版，或者「在学校里做点小东西」感兴趣，欢迎写信给我。邮箱和更多联系方式在<a href="#contact">右边这张卡片</a>的下方（手机上是页面下方）。</p>
+        <p>我读信会慢一点，但会认真看。也欢迎告诉我：你们的学校，失物招领是怎么做的？</p>
+        <div class="note-box">
+          <p class="note-box__label">占位说明</p>
+          <p>这个版本里的项目、社团、片单，以及联系邮箱，都是为展示版式而写的示例占位。上线前请替换为真实信息和本人照片／链接。为了让「关于」页也有内容，以上文字可以用来参考，但请按你的真实情况改写。</p>
+        </div>
+      </section>
+    </article>
+
+    <aside class="about-side" aria-label="关于页侧栏">
+      <div class="about-card">
+        <p class="about-card__label">FIELD CARD / 速写</p>
+        <dl class="about-facts">
+          <div><dt>名字</dt><dd>长夜临空</dd></div>
+          <div><dt>英文</dt><dd>EvernightSky</dd></div>
+          <div><dt>地点</dt><dd>上海</dd></div>
+          <div><dt>年级</dt><dd>高二在读</dd></div>
+          <div><dt>更新</dt><dd><time datetime="{{updated}}">{{updated_display}}</time></dd></div>
+        </dl>
+      </div>
+      <div class="about-card" id="contact">
+        <p class="about-card__label">SAY HI / 联系</p>
+        <a class="contact-email" href="mailto:{{email}}">{{email}}</a>
+        <p class="about-card__note">{{email_note}}</p>
+        <p class="about-card__text">想聊网页、排版，或者你们学校的失物招领怎么做？写信给我。</p>
+        <p class="about-card__note">站点没有留言表单，也不假装能发送。</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="colophon" id="colophon" aria-labelledby="colophon-title">
+    <div class="wrap">
+      <p class="section-label"><span class="section-label__no">05</span><span>COLOPHON / 制作说明</span><span class="section-label__rule" aria-hidden="true"></span></p>
+      <h2 id="colophon-title">这个站是怎么做的。</h2>
+      <div class="colophon__grid">
+        <div>
+          <h3>轻，且没有秘密</h3>
+          <p>纯静态的 HTML、CSS 和一点原生 JavaScript，由一个 Python 脚本生成。没有前端框架，没有第三方请求：打开时不向任何外部服务发数据，也没有统计脚本。</p>
+        </div>
+        <div>
+          <h3>字体与图形</h3>
+          <p>字体是 Noto Serif SC、Noto Sans SC、Cormorant Garamond 和 IBM Plex Mono，按 SIL OFL 1.1 使用并在本地子集化。星图、四芒星、界面草图与颗粒纹理全部是本站原创；没有使用图库照片。</p>
+        </div>
+        <div>
+          <h3>它是活的</h3>
+          <p>第一版发布于 <time datetime="{{updated}}">{{updated_display}}</time>。所有项目、社团与片单仍是示例，会随着真实记录出现而替换。改文案、换图和添加新条目的方法在 README 里。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
