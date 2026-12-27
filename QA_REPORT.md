@@ -1,6 +1,6 @@
 # QA 与交付检查 · 夜航观测台版
 
-检查日期：2026-12-27（Asia/Shanghai）。对象：`evernight-sky/` 的三栏首页改版与 CHUNITHM B30 下载页，最终构建（`build.py` 输出 10 个文件，`All required static assets are present.`）。所有下列数字均在**改了关于页占位说明、重新子集化字体并重建之后**完整重跑取得；临时测试脚本与浏览器缓存不随项目交付。
+检查日期：2026-12-27（Asia/Shanghai）。对象：`evernight-sky/` 的三栏首页改版与 CHUNITHM B30 下载页，最终构建（`build.py` 输出 10 个文件，`All required static assets are present.`）。所有下列数字均在**改了关于页占位说明、重新子集化字体并重建之后**完整重跑取得；临时测试脚本与浏览器缓存不随项目交付。上线后经系统代理的部署复核见文末「线上部署复核」。
 
 ## 结论一览
 
@@ -15,6 +15,7 @@
 | 键盘走查 | **77 / 77 通过**（24.8 s） |
 | 下载文件完整性 | ZIP 48,113,067 B、APK 38,423,920 B，SHA-256 与页面/`meta.json` 一致 |
 | Lighthouse | **未跑成，没有分数**（原因见文末；不把上面的替代证据冒充 Lighthouse 结果） |
+| 上线后复核 | **已上线** GitHub Pages（改版提交 `e8d974e`）；经系统代理核对 36 个公开文件逐字节一致；线上 Edge smoke **34 / 34** |
 
 以上全部是本次最终构建的实测，而不是估计值。无头 Microsoft Edge（Playwright 驱动，Chromium 内核），本地 Python `ThreadingHTTPServer` 提供站点；`qa_scan` 与 `axe`/对比度测试用 `reduced_motion=reduce` 上下文，交互/键盘测试另外覆盖正常动效。
 
@@ -114,9 +115,19 @@
 
 - **Lighthouse 没跑成。** 这台机器 PATH 无 node/npm；尝试用 bundled Node + pnpm 经网络取 Lighthouse CLI 时超过 120 s 失败（之前记录的 pnpm dlx `lighthouse@12.6.1 --version` 超时，curl npm registry 也超时）。因此这里**没有任何 Lighthouse 分数**，不能宣称达成“SEO/无障碍≥90、性能≥85”的 Lighthouse 门槛。上面列出的是可复核实测：axe、静态 SEO 审计、真实浏览器指标、像素对比度、交互/键盘测试。若要正式 Lighthouse：在装有 Node 的本机跑 `npx lighthouse <本地 URL> --view`（建议同时跑移动与桌面，在无扩展干净 profile 上），或部署后用 PageSpeed Insights。已知会占分数风险的是两份大文件（合计 86,536,987 B，约 86.5 MB / 82.5 MiB）与 6 个字体子集（480,124 B，约 480 KB），首页本身未加载下载文件；字体是 `font-display: swap`（若要看最终 LCP 应优先缓存/实测）。
 - 只测了 Windows 的 Chromium/Edge（Playwright）。没有完整测 Safari、Firefox、真实 iOS/Android 设备或屏幕阅读器（NVDA/VoiceOver）；语义、焦点、对比度的可量化断言全部通过，但这不是跨浏览器/真人可用性认证。
-- 所有可交互测试都在 localhost 本地服务器；上线后在 GitHub Pages 上还需要看实际 HTTP 缓存、Pages 构建状态与 HTTPS。
+- 主体可交互测试在 localhost 本地服务器上完成。上线后另做了 34 项 GitHub Pages 线上 smoke（见下一节），确认主题、移动端标签、下载详情和 404 在实际 HTTPS 域名上可用；没有把全部本地套件在线上重跑。
 - 内容限制：邮箱和关于页叙述是示例/占位；两篇手记是示例内容。CHUNITHM B30 的文件、版本、模式、发行标签等按 workspace 的 README 与包内元数据写；多平台真实设备上的安装与运行不在本次网页 QA 范围。
 - 依赖外部网络的操作（子集源字体下载、GitHub Pages 发布）由当时网络决定；一旦已生成资源在仓库里，查看站点不依赖这些工具或网络。
+
+## 线上部署复核
+
+2026-12-27 晚间，用户站 https://evernightsky.github.io/ 由 GitHub Pages 构建并已上线。
+
+- **仓库与提交**：仓库 `EvernightSky/evernightSky.github.io`，分支 `main`。改版提交 `e8d974e304e36ca6757e7d5a43850cfa01036c0ed4f93daf161f98dc6425983a`（parent `1d06c27…` 保留，没有 force push）；该提交的 Git tree 含 59 个文件，逐项 hash 与本地最终发布树一致。GitHub Pages 的构建状态为 `built`，error 为 null；页面输出（代码、内容、下载文件与站点资源）没有因之后只更新 README / QA_REPORT 而改变。
+- **系统代理下核对线上字节**：通过用户指定的系统代理 `http://127.0.0.1:7897` 的 curl 只读请求，取得并本地计算 **36 个公开文件**（6 个 HTML、5 张 OG、6 个 WOFF2、4 份 OFL、2 个 CSS、JS、5 个图标、grain、manifest、RSS、robots、sitemap 与 2 个下载文件）的字节数与 SHA-256，全部 HTTP 200 且与本地最终发布文件逐字节一致。ZIP 为 48,113,067 B，APK 为 38,423,920 B；两份文件在 HTTP 响应头中的长度也相同。
+- **旧地址撤销**：通过同一代理请求旧 `/work/shiguang/`、`/work/wanfeng/`、`/work/yixiaoshi/`、`/notes/a-poster-three-meters/`、`/assets/og/work-shiguang.jpg` 都得到 HTTP 404，响应体与本地 404 页一致；随机不存在的 2026-12-27 检查路径同样返回 404 + 自定义 404 页面。
+- **线上真实浏览器 smoke，34 / 34 PASS**：Playwright 驱动无头 Microsoft Edge，经上述代理访问正式域名；覆盖 1440×900 深色首页、360×800 浅色首页、下载说明页、关于页、两篇手记和不存在地址的 404，reduced-motion。验证三栏/移动端标签切换、跳到主内容、主题切换并在 reload 后持久化、字体加载、无横向溢出、无破图、标题层级、两下载链接、展开 SHA-256 详情后两平台校验值可读。除了浏览器在主动 reload/改页导航时自行取消 in-flight favicon 的 `ERR_ABORTED` 浏览事件（脚本只过滤这一类）外，无 console error、pageerror 或 requestfailed；missing URL 的 HTTP 404 及浏览器记录的资源 404 是故意触发，页面内容正常。
+- 线上验证经系统代理进行（本机直连 github.io 时快时慢）；没有将任何 GitHub 凭据写进项目或本报告。完整本地可访问性/交互数据仍是上面段落记录的结果；本轮未再跑 Lighthouse。
 
 ## 与旧 QA_REPORT 的关系
 

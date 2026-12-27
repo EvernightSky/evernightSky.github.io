@@ -4,7 +4,7 @@
 
 这是 **2026-12-27 的「三栏观测台」版**。首页参考 [incimathcal.github.io](https://incimathcal.github.io/) 的页面骨架：桌面摊开成三栏、每栏各自滚动；窄屏变成带 sticky 分区标签的单栏。视觉仍是自己的「夜航观测手记 / The Night Log」：深墨蓝、暖星白、暮光橙，宋体大标题、等宽读数、星图与天光配色。参考站的三栏结构见 [INSPIRATION.md](INSPIRATION.md)；没有复制它的源码、头像、文字或配色。
 
-> **上线状态与占位说明**：站点的 canonical、OG、sitemap、RSS 与 robots 已按正式地址 `https://evernightsky.github.io` 构建。观测档案中的 CHUNITHM B30 是真实可下载的软件；两篇夜航手记及关于页的经历、日常与取名叙述仍是示例；联系邮箱 `hello@example.com` 仍是占位，**不能用来真正联系**。详见文末「仍需替换」。
+> **上线状态与占位说明**：站点已于 2026-12-27 上线到 GitHub Pages（改版提交 e8d974e）。页面的 canonical、OG、sitemap、RSS 与 robots 已按正式地址 `https://evernightsky.github.io` 构建。观测档案中的 CHUNITHM B30 是真实可下载的软件；两篇夜航手记及关于页的经历、日常与取名叙述仍是示例；联系邮箱 `hello@example.com` 仍是占位，**不能用来真正联系**。详见文末「仍需替换」。
 
 ## 页面与内容
 
@@ -90,6 +90,8 @@ python build.py
 ## 上线（GitHub Pages，当前仓库）
 
 这是用户站，不是项目站：仓库 `EvernightSky/evernightSky.github.io` 的默认分支 `main` 根目录就是发布源，GitHub Pages 自动构建；发布地址为 **https://evernightsky.github.io/**（主机名小写）。
+
+2026-12-27 已按以上设置推送改版提交 `e8d974e`，并确认 GitHub Pages 构建完成、线上页面可访问。下面步骤保留给以后的更新。
 
 1. 在本项目执行上面的重建流程。
 2. 确认 `content/site.json` 的 `url` 是 `https://evernightsky.github.io`，`base` 是 `""`。`url` 只写 origin，不要带仓库路径；只有把站搬到 `https://<user>.github.io/<repo>/` 这种子路径时，才把 `base` 设为 `"/repo"` 并重建。
