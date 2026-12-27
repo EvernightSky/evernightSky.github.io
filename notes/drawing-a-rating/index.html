@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把一串 Rating，画成一张成绩图 — 夜航手记 | 长夜临空</title>
+<meta name="description" content="关于 CHUNITHM B30 成绩图生成器的制作笔记：B30、B50 与下版本预测有什么区别，五列成绩卡片如何安排字号与留白，以及四套配色各自在做什么。">
+<meta name="author" content="长夜临空">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#070b15">
+<meta name="generator" content="EvernightSky static site">
+<link rel="canonical" href="https://evernightsky.github.io/notes/drawing-a-rating/">
+<meta property="og:site_name" content="夜航观测手记 · EvernightSky">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="article">
+<meta property="og:title" content="把一串 Rating，画成一张成绩图">
+<meta property="og:description" content="关于 CHUNITHM B30 成绩图生成器的制作笔记：B30、B50 与下版本预测有什么区别，五列成绩卡片如何安排字号与留白，以及四套配色各自在做什么。">
+<meta property="og:url" content="https://evernightsky.github.io/notes/drawing-a-rating/">
+<meta property="og:image" content="https://evernightsky.github.io/assets/og/note-drawing-a-rating.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="「把一串 Rating，画成一张成绩图」的分享图：深墨蓝底色上的手记标题、摘句，以及一枚写着 N—02 的圆形夜航手记印章。">
+<meta property="article:published_time" content="2026-12-20">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="把一串 Rating，画成一张成绩图">
+<meta name="twitter:description" content="关于 CHUNITHM B30 成绩图生成器的制作笔记：B30、B50 与下版本预测有什么区别，五列成绩卡片如何安排字号与留白，以及四套配色各自在做什么。">
+<meta name="twitter:image" content="https://evernightsky.github.io/assets/og/note-drawing-a-rating.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://evernightsky.github.io/notes/drawing-a-rating/#article","headline":"把一串 Rating，画成一张成绩图","url":"https://evernightsky.github.io/notes/drawing-a-rating/","mainEntityOfPage":{"@type":"WebPage","@id":"https://evernightsky.github.io/notes/drawing-a-rating/"},"description":"关于 CHUNITHM B30 成绩图生成器的制作笔记：B30、B50 与下版本预测有什么区别，五列成绩卡片如何安排字号与留白，以及四套配色各自在做什么。","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"zh-CN","author":{"@id":"https://evernightsky.github.io/about/#person"},"image":"https://evernightsky.github.io/assets/og/note-drawing-a-rating.jpg","articleSection":"制作笔记"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://evernightsky.github.io/"},{"@type":"ListItem","position":2,"name":"夜航手记","item":"https://evernightsky.github.io/#notes"},{"@type":"ListItem","position":3,"name":"把一串 Rating，画成一张成绩图","item":"https://evernightsky.github.io/notes/drawing-a-rating/"}]}</script>
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="夜航手记 · RSS" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/nightlog.css">
+<link rel="preload" href="/assets/fonts/noto-serif-sc-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/noto-sans-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('es-theme');if(t==='light'||t==='night'){d.dataset.theme=t;}}catch(e){}})();</script>
+</head>
+<body class="">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<noscript><p class="noscript-note" role="note">JavaScript 已关闭：主题切换与首页的分区标签暂不可用。三个分区会依次展开，页面其余内容仍可阅读。</p></noscript>
+<div class="atmosphere" aria-hidden="true"><canvas class="atmosphere__stars"></canvas></div>
+<header class="site-header wrap">
+  <a class="brand" href="/" aria-label="长夜临空 — 回到首页"><svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width=".8"/><path fill="currentColor" d="M12 1.4C13 6.8 17.2 11 22.6 12 17.2 13 13 17.2 12 22.6 11 17.2 6.8 13 1.4 12 6.8 11 11 6.8 12 1.4Z"/></svg><span class="brand__name">长夜临空</span><span class="brand__latin" lang="en">EVERNIGHTSKY</span></a>
+  <div class="site-header__right">
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/#notes" class="is-active">夜航手记<span class="site-nav__en" lang="en" aria-hidden="true">NOTES</span></a>
+      <a href="/#download">观测档案<span class="site-nav__en" lang="en" aria-hidden="true">DOWNLOADS</span></a>
+      <a href="/about/">关于<span class="site-nav__en" lang="en" aria-hidden="true">ABOUT</span></a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.3A8.3 8.3 0 0 1 9.7 3.8 8.6 8.6 0 1 0 20.2 14.3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4 7 7M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="main" class="entry entry--note" tabindex="-1">
+  <div class="wrap"><nav class="crumbs" aria-label="面包屑"><a href="/"><span aria-hidden="true">←</span> 首页</a><span aria-hidden="true">/</span><a href="/#notes">夜航手记</a><span aria-hidden="true">/</span><span aria-current="page">把一串 Rating，画成一张成绩图</span></nav></div>
+  <header class="entry-hero entry-hero--note wrap">
+    <p class="eyebrow"><span class="eyebrow__tag">NIGHT NOTE — 02</span><span aria-hidden="true">/</span><span>制作笔记</span><span class="tag tag--sample">示例手记</span></p>
+    <h1 class="entry-title entry-title--note">把一串 Rating，<br>画成一张成绩图</h1>
+    <p class="entry-deck">《中二节奏 B30》可以把成绩生成一张长图。它不是把表格截下来，而是重新排一遍：哪些数字应该先被看见，哪些颜色只需要负责区分。</p>
+    <div class="entry-meta-row"><span><time datetime="2026-12-20">2026.12.20</time></span><span>5 分钟 阅读</span><span>文 / 长夜临空</span></div>
+  </header>
+  <div class="wrap"><aside class="sample-banner" role="note" aria-label="关于示例内容"><span class="sample-banner__k">示例手记</span><p>这是一篇示例手记：它介绍本站真实可下载的 CHUNITHM B30 工具及其公开功能，但文章本身作为版式与制作笔记示例保留，不构成官方说明或玩家数据。</p></aside></div>
+  <div class="wrap entry-layout">
+<nav class="toc" aria-label="本页目录">
+  <p class="toc__label"><span>IN THIS ENTRY</span>本页目录</p>
+  <ol class="toc__list">
+    <li><a href="#numbers"><span class="toc__num">01</span><span>成绩不该只是一行列表</span></a></li>
+    <li><a href="#modes"><span class="toc__num">02</span><span>先分清 B30、B50 和「下一版」</span></a></li>
+    <li><a href="#grid"><span class="toc__num">03</span><span>五列，像一张摊开的成绩册</span></a></li>
+    <li><a href="#colour"><span class="toc__num">04</span><span>四套颜色，一种秩序</span></a></li>
+    <li><a href="#sources"><span class="toc__num">05</span><span>数字从哪里来，到哪里去</span></a></li>
+    <li><a href="#limits"><span class="toc__num">06</span><span>它不做什么</span></a></li>
+  </ol>
+</nav>
+    <article class="prose">
+    <section class="chapter" aria-labelledby="numbers">
+      <p class="chapter__no" aria-hidden="true">01</p>
+      <h2 id="numbers">成绩不该只是一行列表</h2>
+      <p class="lead">打完一首歌，屏幕上会多出一串数字：分数、评级、单曲 Rating。月底回头整理时，它们在表格里变成一行又一行，整齐，但很难记住哪首是最近打上去的，哪首只差一点。</p>
+      <p>我做了一个小工具，把 BEST 30 和 NEW 20 的成绩排成一张 2080 像素宽的图。动机很朴素：整理可以交给程序，但发出去的那张图，我希望它像一张自己愿意多看一眼的战绩卡，而不是一条很长的终端输出。</p>
+      <p>它读取的是你在数据源里自己的成绩，在本地计算、本地出图。没有排行，没有好友对比，也不替你判断哪首歌「配不配」出现在图上。</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="modes">
+      <p class="chapter__no" aria-hidden="true">02</p>
+      <h2 id="modes">先分清 B30、B50 和「下一版」</h2>
+      <p><strong>B30</strong> 只看旧曲里最好的三十个成绩。这个模式下，图右上角给的是 BEST 30 的参考均值，不是完整的玩家 Rating。<strong>B50</strong> 会把本版本的 NEW 20 也请进来，按五十首算出玩家 Rating，所以画面自然多出一整区新曲。</p>
+      <p><strong>NEXT</strong> 更有意思：它把当前 BEST 30 与 NEW 20 一起当作旧曲，重新挑出前三十，回答「如果只看现在这些成绩，下个版本的 B30 会是什么样」。这时右上角的数字是下版本 B30 的均值——它还不是玩家 Rating，因为下一版的新曲还没有人打过。</p>
+      <p>三种模式共用同一套版式语言，但不会假装是三张一样的图。多出一区就是多出一区，暂时还没发生的预测也写清楚是预测。一个数字放在哪儿，得先回答它是谁。</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="grid">
+      <p class="chapter__no" aria-hidden="true">03</p>
+      <h2 id="grid">五列，像一张摊开的成绩册</h2>
+      <p>整张图用五列卡片。每张卡片上面是曲目封面与难度、定数，下面是分数、评级和单曲 Rating。五个一列，读的时候横着扫是分数，竖着看是同一列里越来越低的 Rating——这个顺序本身就在讲故事，不需要再画一条「成绩下降」的折线来强调。</p>
+      <p>白底、蓝黑字，是刻意选的。游戏里的界面已经够暗了，成绩图更像从成绩册里撕下来的一页：白纸让定数、分数和 Rating 各自有清楚的墨色，电子竞技的标题条只负责框架。底部另有一小块 RATING 分布：统计徽章、降序柱、最好成绩的位置，但只统计 BEST 30；这部分是注脚，不该盖过前面的曲目卡片。</p>
+      <p>留白也按同一策略分：曲名可以省略号，分数和 Rating 不可以挤。卡片的边距没省，因为三十张卡排在一起时，一点点喘息的空间就是「看哪一首」与「看一团字」之间的距离。它始终是一张图，不是一份交互报表。</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="colour">
+      <p class="chapter__no" aria-hidden="true">04</p>
+      <h2 id="colour">四套颜色，一种秩序</h2>
+      <p>工具提供了四套主题：<code>azure</code>、<code>rose</code>、<code>violet</code> 和 <code>emerald</code>。它们更换的是标题条、强调线和少量高光，不是把整张图泡进对应的颜色里。数字的黑白关系、热度的冷暖和位置都不变，所以不管是哪一套，一眼还是先看到成绩。</p>
+      <p>我一开始想给四种主题做四种不同的布局，后来放弃了：如果每次换颜色都换一遍阅读顺序，那这张图就没有固定形状，也不会有属于自己的记号。现在的做法更像同一本册子的四种封面，翻开来，内页的规矩是相同的。</p>
+      <blockquote class="pullquote"><p>装饰只负责让人停半秒，数字才负责让人读下去。</p></blockquote>
+    </section>
+
+    <section class="chapter" aria-labelledby="sources">
+      <p class="chapter__no" aria-hidden="true">05</p>
+      <h2 id="sources">数字从哪里来，到哪里去</h2>
+      <ul class="prose-list">
+        <li><strong>chunirec、Otogame、水鱼查分。</strong>按你选择的数据源登录或填写自己的用户名与令牌；程序只读取你提供凭证的那个账号。</li>
+        <li><strong>手动成绩、自定义 JSON、内置演示数据。</strong>不想连接账号时，可以手动输入「曲名 成绩 [难度]」，或读取一个符合格式的 JSON。演示数据只用来查看版式。</li>
+        <li><strong>内置日服定数表。</strong>共 1713 首曲目、6966 张谱面的玩家侧整理，用来计算单曲 Rating；它可能随版本变化而过时，仅作参考。</li>
+        <li><strong>本地生成。</strong>图在你的设备上排好；需要联网的只有读取你选择的数据源这一步。</li>
+      </ul>
+      <p>网页上出现的 B30 排版图是代码画的示意，不是软件截图，也不是某位玩家的真实成绩。真正的输出会由你提供的成绩决定。</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="limits">
+      <p class="chapter__no" aria-hidden="true">06</p>
+      <h2 id="limits">它不做什么</h2>
+      <p>它不是官方工具，没有和游戏或数据源达成任何授权关系。它只读自己的成绩，只适合拿来做个人整理与分享；不要用它代打、共享账号，或拿别人的成绩当成自己的。曲目、成绩与相关名称的权利属于 SEGA 和各自的作者。</p>
+      <p>Windows 版是免安装文件夹，不是带签名的安装程序；Android 版是自己签名的 APK。系统可能会提示发布者不明，这很常见，但不能因此就默认它安全——去 <a href="/downloads/chunithm-b30/">观测档案的下载说明</a> 核对 SHA-256，读清楚自己需要哪些文件。若使用 Otogame，登录凭证只存在本程序的缓存或 App 私有目录里，过期后重新登录即可。</p>
+      <div class="note-box">
+        <p class="note-box__label">示例说明</p>
+        <p>这是一篇示例手记，所说的模式、数据源和数字都来自 <a href="/downloads/chunithm-b30/">《中二节奏 B30》的说明页</a>；它用于演示版式和内容形态，不报告用户数量、评价或任何未经验证的测试结果。</p>
+      </div>
+    </section>
+
+    </article>
+  </div>
+  <div class="wrap"><footer class="entry-footer"><nav class="entry-pager" aria-label="同系列手记"><a class="pager-link" href="/notes/why-this-site/"><span class="pager-link__label">← 较新一篇 · N—01</span><span class="pager-link__title">把一页星图，摊成三栏</span></a></nav><p class="entry-footer__back"><a href="/#notes"><span aria-hidden="true">←</span> 回到全部夜航手记</a></p></footer></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div>
+        <p class="site-footer__word">长夜临空<span class="site-footer__star" aria-hidden="true">✦</span></p>
+        <p class="site-footer__en" lang="en">EVERNIGHTSKY — THE NIGHT LOG</p>
+        <p class="site-footer__tag">一个上海高二学生的观测手记。<br>写着网页和排版，也放着做完的小工具。</p>
+      </div>
+      <div>
+        <p class="site-footer__label">INDEX / 目录</p>
+        <nav class="site-footer__nav" aria-label="页脚导航"><a href="/#notes">夜航手记</a><a href="/#download">观测档案</a><a href="/about/">关于我</a><a href="/feed.xml">RSS 订阅</a></nav>
+      </div>
+      <div>
+        <p class="site-footer__label">CONTACT / 写信</p>
+        <a class="site-footer__mail" href="mailto:hello@example.com">hello@example.com</a>
+        <p class="site-footer__note">示例邮箱 · 发布前请替换</p>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 长夜临空 · EvernightSky</p>
+      <p><span>纯静态手写页面，没有跟踪脚本。</span> <a href="#main">回到顶部 ↑</a></p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script>window.addEventListener('load',function(){if(!document.documentElement.hasAttribute('data-ready'))document.documentElement.classList.remove('js');});</script>
+</body>
+</html>

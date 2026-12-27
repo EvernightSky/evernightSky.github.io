@@ -1,7 +1,7 @@
 {
   "name": "夜航观测手记 · EvernightSky",
   "short_name": "夜航手记",
-  "description": "长夜临空（EvernightSky）的个人主页：上海高二在读，记录课后的小项目、学校社团，还有一些还没想明白的问题。",
+  "description": "长夜临空（EvernightSky）的个人主页：上海高二在读。写夜航手记，也做一点网页和小工具。",
   "lang": "zh-CN",
   "start_url": "/",
   "scope": "/",

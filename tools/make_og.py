@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the seven 1200×630 Open Graph cards with the real site fonts.
+"""Render the 1200×630 Open Graph cards with the real site fonts.
 
     python tools/make_og.py             # all cards
     python tools/make_og.py home about  # a subset
@@ -102,6 +102,25 @@ html.og-html body.og-body { width:1200px; height:630px; min-height:0; margin:0; 
   border:1px solid var(--line); border-radius:50%; z-index:0; }
 .og-work__orbit { position:absolute; right:24px; top:118px; width:490px; height:490px; z-index:0; }
 
+/* downloads — a field kit, not a screenshot */
+.og-kit__text { position:absolute; left:64px; top:102px; width:700px; }
+.og-kit__title { margin-top:14px; font-family:var(--font-serif); font-weight:600; letter-spacing:.04em; color:var(--ink); }
+.og-kit__title span { display:block; font-size:104px; line-height:1.06; white-space:nowrap; }
+.og-kit__title .og-kit__title-b { margin-top:2px; font-size:128px; line-height:1; letter-spacing:.02em; color:var(--accent); }
+.og-kit__sub { margin-top:14px; font-size:29px; line-height:1.5; letter-spacing:.02em; color:var(--ink-2); white-space:nowrap; }
+.og-kit__desc { margin-top:8px; font-size:24px; line-height:1.7; letter-spacing:.015em; color:var(--ink-2); white-space:nowrap; }
+.og-kit__ring { position:absolute; right:26px; top:120px; width:506px; height:506px; border:1px solid var(--line); border-radius:50%; z-index:0; }
+.og-kit__ring::after { content:""; position:absolute; inset:26px; border:1px dashed var(--line); border-radius:50%; }
+.og-kit__art { position:absolute; right:48px; top:184px; width:468px; z-index:2; }
+.og-kit__plate { border:1px solid var(--line-strong); border-radius:4px; overflow:hidden;
+  background:var(--surface); box-shadow:0 32px 70px rgba(0,0,0,.42); transform:rotate(-2.2deg); }
+.og-kit__plate svg { display:block; width:100%; height:auto; }
+.og-kit__cap { margin-top:26px; font-family:var(--font-mono); font-size:14px; line-height:1.6;
+  letter-spacing:.045em; color:var(--ink-3); text-align:right; white-space:nowrap; }
+.og-kit__meta { margin-top:16px; display:flex; gap:10px; justify-content:flex-end; }
+.og-kit__meta span { padding:6px 12px 5px; border:1px solid var(--line-strong); border-radius:2px;
+  font-family:var(--font-mono); font-size:14px; line-height:1.6; letter-spacing:.06em; color:var(--ink-2); }
+
 /* night notes */
 .og-note__text { position:absolute; left:64px; top:112px; width:760px; }
 .og-note__title { margin-top:14px; font-family:var(--font-serif); font-weight:600; font-size:86px;
@@ -167,7 +186,7 @@ def card_open(data_theme=None, extra_class=""):
 def page_html(body, light=False):
     root_attr = ' data-theme="light"' if light else ""
     return ('<!doctype html><html lang="zh-CN"%s class="og-html"><head><meta charset="utf-8">'
-            '<link rel="stylesheet" href="assets/css/site.css"><style>%s</style></head>'
+            '<link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/nightlog.css"><style>%s</style></head>'
             '<body class="og-body">%s</body></html>' % (root_attr, OG_CSS, body))
 
 
@@ -186,9 +205,9 @@ def home_html():
           '<span class="og-kicker__rule"></span><span>上海 · 高二在读</span></p>'
           '<h1 class="og-home__title">长夜临空</h1>'
           '<p class="og-home__latin">EvernightSky</p>'
-          '<p class="og-home__line">一个上海高二学生的夜航观测手记。</p>'
+          '<p class="og-home__line">上海高二在读。写夜航手记，也做一点小工具。</p>'
           '</div>'
-        + '<div class="og-home__chart" data-fit>%s</div>' % build.chart_svg(build.WORKS, "")
+        + '<div class="og-home__chart" data-fit>%s</div>' % build.chart_svg("")
         + footer() + '</div>'
     )
     return page_html(body)
@@ -291,6 +310,34 @@ def note_html(n, idx):
     return page_html(body)
 
 
+def download_html(d):
+    title = d["title"].split()
+    first = "".join(title[:-1]) if len(title) > 1 else d["title"]
+    second = title[-1] if len(title) > 1 else d.get("subtitle", "")
+    body = (
+        card_open(extra_class="og-kit-card") + '<div class="og-bg"></div>'
+        + star_spans(400 + d.get("order", 0), 66, (2, 14, 64, 93))
+        + '<div class="og-frame"></div>'
+        + topbar("FIELD KIT — " + d.get("number", ""), "双平台下载")
+        + '<div class="og-kit__text" data-fit>'
+        + '<p class="og-kicker"><span class="og-kicker__accent">FIELD KIT — ' + html.escape(d.get("number", "")) + '</span>'
+        + '<span class="og-kicker__rule"></span><span>' + html.escape(d.get("version", "")) + ' / 可下载</span></p>'
+        + '<h1 class="og-kit__title"><span>' + html.escape(first) + '</span>'
+        + '<span class="og-kit__title-b">' + html.escape(second) + '</span></h1>'
+        + '<p class="og-kit__sub">' + html.escape(d.get("subtitle", "")) + ' · Windows x64 &amp; Android</p>'
+        + '<p class="og-kit__desc">把 BEST 30 与 NEW 20，排成一张自己的成绩图。</p>'
+        + '</div>'
+        + '<div class="og-kit__ring" aria-hidden="true"></div>'
+        + '<div class="og-kit__art" data-fit>'
+        + '<div class="og-kit__plate">' + build.kit_plate_svg() + '</div>'
+        + '<p class="og-kit__cap">图 01 · 成绩排版示意 / 原创绘制，不是软件截图</p>'
+        + '<div class="og-kit__meta"><span>WINDOWS x64</span><span>ANDROID 7.0+</span></div>'
+        + '</div>'
+        + footer() + '</div>'
+    )
+    return page_html(body)
+
+
 def seal_svg(number):
     import math
     ticks = []
@@ -319,8 +366,8 @@ def seal_svg(number):
 
 def make_cards():
     cards = [("home", home_html()), ("about", about_html())]
-    for w in build.WORKS:
-        cards.append(("work-" + w["slug"], work_html(w)))
+    for d in build.DOWNLOADS:
+        cards.append(("download-" + d["slug"], download_html(d)))
     for i, n in enumerate(sorted(build.NOTES, key=lambda e: e["date_iso"], reverse=True)):
         cards.append(("note-" + n["slug"], note_html(n, i)))
     return cards
@@ -340,7 +387,7 @@ def launch_edge(pw):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("names", nargs="*", help="only render these cards (home, about, work-shiguang …)")
+    parser.add_argument("names", nargs="*", help="only render these cards (home, about, download-<slug>, note-<slug>)")
     args = parser.parse_args()
 
     from playwright.sync_api import sync_playwright

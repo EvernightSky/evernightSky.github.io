@@ -4,7 +4,8 @@
  * 2. live Shanghai clock
  * 3. star field behind the hero
  * 4. scroll reveals
- * 5. the 25-minute focus timer in /work/yixiaoshi/
+ * 5. the optional focus timer (kept as an optional enhancement)
+ * 6. the front page logbook stages on narrow screens
  */
 (function () {
   'use strict';
@@ -322,11 +323,92 @@
     render();
   }
 
+  /* ---------------------------------------------------------------
+   * 6. The logbook stages. On narrow screens the front page becomes
+   *    three tabs (the markup shows all three when JavaScript is off).
+   * ------------------------------------------------------------- */
+  function initStages() {
+    var stages = Array.prototype.slice.call(document.querySelectorAll('[data-stage]'));
+    if (!stages.length) return;
+    var stageMap = {};
+    var links = Array.prototype.slice.call(document.querySelectorAll('[data-stage-link]'));
+    for (var i = 0; i < stages.length; i++) stageMap[stages[i].getAttribute('data-stage')] = stages[i];
+    var narrow = window.matchMedia('(max-width: 1040px)');
+    var current = 'info';
+
+    function apply(id) {
+      current = id;
+      for (var i = 0; i < stages.length; i++) {
+        stages[i].classList.toggle('is-active', stages[i].getAttribute('data-stage') === id);
+      }
+      for (var j = 0; j < links.length; j++) {
+        if (links[j].getAttribute('data-stage-link') === id) links[j].setAttribute('aria-current', 'location');
+        else links[j].removeAttribute('aria-current');
+      }
+    }
+    function focusStageHeading(stage) {
+      var heading = stage.querySelector('h1, h2, h3');
+      if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+    }
+    function showStage(id, push, focusHeading) {
+      if (!stageMap[id]) return;
+      apply(id);
+      var stage = stageMap[id];
+      if (!narrow.matches) {
+        // On the three-desk layout every section is already visible. An index
+        // link or chart star still brings that column back to its start and
+        // moves the reader's focus there instead of doing nothing.
+        if (focusHeading) {
+          stage.scrollTop = 0;
+          focusStageHeading(stage);
+        }
+        return;
+      }
+      if (push) {
+        try { window.history.pushState(null, '', '#' + id); } catch (err) { window.location.hash = id; }
+      }
+      if (!focusHeading) return;
+      focusStageHeading(stage);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+    function validHash() {
+      var id = window.location.hash.replace(/^#/, '');
+      return stageMap[id] ? id : null;
+    }
+    var initial = validHash() || 'info';
+    apply(initial);
+    if (narrow.matches && window.location.hash === '#' + initial) {
+      window.requestAnimationFrame(function () { stageMap[initial].scrollIntoView({ block: 'start' }); });
+    }
+
+    document.addEventListener('click', function (event) {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var link = event.target && event.target.closest ? event.target.closest('a[href^="#"]') : null;
+      if (!link) return;
+      var id = link.getAttribute('href').slice(1);
+      if (!stageMap[id]) return;
+      event.preventDefault();
+      showStage(id, narrow.matches, true);
+    });
+    window.addEventListener('hashchange', function () {
+      var id = validHash();
+      if (id) showStage(id, false, false);
+    });
+    window.addEventListener('popstate', function () {
+      showStage(validHash() || 'info', false, false);
+    });
+    var onBreakpoint = function () { apply(current); };
+    if (narrow.addEventListener) narrow.addEventListener('change', onBreakpoint);
+    else if (narrow.addListener) narrow.addListener(onBreakpoint);
+  }
+
   safe(initTheme);
   safe(initClock);
   safe(initSky);
   safe(initReveal);
   safe(initTimer);
+  safe(initStages);
 
   // Tells the inline load-fallback that the enhancement layer is alive.
   root.setAttribute('data-ready', 'true');

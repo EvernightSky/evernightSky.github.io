@@ -1,0 +1,19 @@
+{
+  "slug": "drawing-a-rating",
+  "order": 2,
+  "number": "N—02",
+  "title": "把一串 Rating，画成一张成绩图",
+  "category": "制作笔记",
+  "date": "2026.12.20",
+  "date_iso": "2026-12-20",
+  "reading": "5 分钟",
+  "sample": true,
+  "cover": "scores",
+  "excerpt": "三十条成绩、二十条新曲，怎么排进一张 2080 像素宽的图？做 B30 成绩图生成器时，关于顺序与留白的几条取舍。",
+  "deck": "《中二节奏 B30》可以把成绩生成一张长图。它不是把表格截下来，而是重新排一遍：哪些数字应该先被看见，哪些颜色只需要负责区分。",
+  "seo_title": "把一串 Rating，画成一张成绩图 — 夜航手记 | 长夜临空",
+  "seo_description": "关于 CHUNITHM B30 成绩图生成器的制作笔记：B30、B50 与下版本预测有什么区别，五列成绩卡片如何安排字号与留白，以及四套配色各自在做什么。",
+  "og_image": "assets/og/note-drawing-a-rating.jpg",
+  "og_label": "NIGHT NOTE — 02",
+  "sample_note": "这是一篇示例手记：它介绍本站真实可下载的 CHUNITHM B30 工具及其公开功能，但文章本身作为版式与制作笔记示例保留，不构成官方说明或玩家数据。"
+}

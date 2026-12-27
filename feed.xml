@@ -3,25 +3,25 @@
   <channel>
     <title>夜航手记 · 长夜临空</title>
     <link>https://evernightsky.github.io/</link>
-    <description>关于网页、排版，还有社团里学到的那些小事。</description>
+    <description>关于网页、排版，还有自己做小工具时遇到的事。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 26 Dec 2026 12:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 12:00:00 +0800</lastBuildDate>
     <atom:link href="https://evernightsky.github.io/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>为什么是今晚，为什么是星空</title>
+      <title>把一页星图，摊成三栏</title>
       <link>https://evernightsky.github.io/notes/why-this-site/</link>
       <guid isPermaLink="true">https://evernightsky.github.io/notes/why-this-site/</guid>
-      <description>这个站为什么长成这样：从名字、颜色，到一张可以点的星图。</description>
-      <pubDate>Tue, 22 Dec 2026 12:00:00 +0800</pubDate>
+      <description>一页看完了全部内容，然后呢？我把首页从一张长星图，改成三张摊开的桌面。</description>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 +0800</pubDate>
       <category>设计手记</category>
     </item>
     <item>
-      <title>一张招新海报，怎样让人停下来</title>
-      <link>https://evernightsky.github.io/notes/a-poster-three-meters/</link>
-      <guid isPermaLink="true">https://evernightsky.github.io/notes/a-poster-three-meters/</guid>
-      <description>把消息贴到墙上，然后退后三米。字太少会空，字太多没人看——我改了三遍招新海报学到的事。</description>
-      <pubDate>Tue, 08 Dec 2026 12:00:00 +0800</pubDate>
-      <category>排版笔记</category>
+      <title>把一串 Rating，画成一张成绩图</title>
+      <link>https://evernightsky.github.io/notes/drawing-a-rating/</link>
+      <guid isPermaLink="true">https://evernightsky.github.io/notes/drawing-a-rating/</guid>
+      <description>三十条成绩、二十条新曲，怎么排进一张 2080 像素宽的图？做 B30 成绩图生成器时，关于顺序与留白的几条取舍。</description>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0800</pubDate>
+      <category>制作笔记</category>
     </item>
   </channel>
 </rss>

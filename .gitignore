@@ -1,5 +1,6 @@
 .preview/
 .cache/
+.evernight-work/
 __pycache__/
 *.pyc
 Thumbs.db

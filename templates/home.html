@@ -1,90 +1,68 @@
-<main id="main" tabindex="-1">
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero__text">
-      <p class="eyebrow hero__eyebrow"><span class="eyebrow__tag">FIELD LOG — 001</span><span>上海 · 高二在读</span><span class="eyebrow__rule" aria-hidden="true"></span><span lang="en">31.23°N / 121.47°E</span></p>
-      <h1 class="hero__title" id="hero-title">
-        <span class="hero__title-line">长夜</span>
-        <span class="hero__title-line">临空<svg class="hero__title-star" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path d="M30 2C32 20 40 28 58 30 40 32 32 40 30 58 28 40 20 32 2 30 20 28 28 20 30 2Z"/></svg></span>
-      </h1>
-      <p class="hero__latin"><em lang="en">EvernightSky</em><span lang="en">notes from the night side of Shanghai</span></p>
-      <p class="hero__lede">你好，我是长夜临空，也可以叫我 EvernightSky。在上海读高二。这里放着我课后做的小项目、学校社团里的事，还有一些没想明白的问题。</p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="#work">看看最近在做的<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5"/></svg></a>
-        <a class="linkline" href="#notes">先读一篇手记<span aria-hidden="true">↘</span></a>
+<main id="main" class="logbook" tabindex="-1">
+  <div class="logbook__mobile">
+    <a class="brand" href="{{base}}/" aria-label="长夜临空 — 回到首页">{{brand_mark}}<span class="brand__name">{{name}}</span><span class="brand__latin" lang="en">EVERNIGHTSKY</span></a>
+    {{theme_toggle}}
+  </div>
+  <nav class="stage-tabs" aria-label="首页分区">
+{{stage_tabs}}
+  </nav>
+  <div class="logbook__grid">
+    <section class="stage stage--info" id="info" data-stage="info" aria-labelledby="info-name" tabindex="-1">
+      <div class="info__toolbar"><p class="info__kicker">FIELD LOG <span>— 001</span></p>{{theme_toggle}}</div>
+      <div class="info__seal" aria-hidden="true">{{brand_mark}}</div>
+      <p class="info__place">上海 · 高二在读</p>
+      <h1 class="info__name" id="info-name">长夜临空</h1>
+      <p class="info__latin" lang="en"><em>EvernightSky</em></p>
+      <p class="info__bio">上海 · 高二在读。这里放着做完的小工具，也放着还没想明白的问题。</p>
+      <div class="info__now">
+        <p class="info__label">NOW / 最近</p>
+        <p>整理 CHUNITHM B30，把它做成了一个能生成成绩图的小工具。<a href="{{base}}/#download">去观测档案 <span aria-hidden="true">↗</span></a></p>
       </div>
-    </div>
-    {{chart}}
-    <div class="hero__foot">
-      <p class="hero__clock"><span class="hero__dot" aria-hidden="true"></span><span>上海 · 此刻</span><time data-sh-clock datetime="">--:--</time><span class="hero__clock-zone">CST / UTC+8</span></p>
-      <a class="scroll-hint" href="#now">往下读<span aria-hidden="true">↓</span></a>
-    </div>
-  </section>
+      <nav class="info__nav" aria-label="页面索引">
+        <p class="info__label">INDEX / 翻到</p>
+        <ul class="info__index">
+          <li><a class="info__link" href="#notes" data-stage-link="notes"><span class="info__link-no">01</span><span class="info__link-name">夜航手记</span><span class="info__link-en" lang="en">NIGHT NOTES</span><span class="info__link-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="info__link" href="#download" data-stage-link="download"><span class="info__link-no">02</span><span class="info__link-name">观测档案</span><span class="info__link-en" lang="en">DOWNLOADS</span><span class="info__link-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="info__link" href="{{base}}/about/"><span class="info__link-no">03</span><span class="info__link-name">关于我</span><span class="info__link-en" lang="en">ABOUT</span><span class="info__link-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="info__link info__link--rss" href="{{base}}/feed.xml"><span class="info__link-no">RSS</span><span class="info__link-name">订阅手记</span><span class="info__link-en" lang="en">FEED</span><span class="info__link-arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <p class="info__clock"><span class="info__dot" aria-hidden="true"></span><span>上海 · 此刻</span> <time data-sh-clock datetime="">--:--</time> <span class="info__clock-zone">CST / UTC+8</span></p>
+{{chart}}
+      <footer class="info__foot">
+        <p>© {{year}} {{name}} · <a href="{{base}}/about/#colophon">制作说明</a></p>
+        <p>纯静态 · 无跟踪</p>
+      </footer>
+    </section>
 
-  <section class="intro wrap section" id="now" aria-labelledby="intro-title">
-    <p class="section-label" data-reveal><span class="section-label__no">01</span><span>此刻 / NOW</span><span class="section-label__rule" aria-hidden="true"></span></p>
-    <div class="intro__grid">
-      <h2 class="intro__title" id="intro-title" data-reveal>把做完的、<br>做到一半的，<br>都放在这里。</h2>
-      <div class="intro__body" data-reveal>
-        <p class="intro__lead">我今年高二，坐标上海。白天的时间大多在教室和作业里；到了晚上，会花一点时间做网页、整理社团里的事，或者把脑子里的小点子记下来。</p>
-        <p>这个站主要放两类东西：<strong>自己做的小项目</strong>，和<strong>学校社团里的事</strong>。每一篇都尽量讲清楚：为什么做、我做了什么、现在到哪一步。</p>
-        <aside class="editor-note" aria-label="编者便签">
-          <p class="editor-note__label">编者便签 <span lang="en">/ EDITOR’S NOTE</span></p>
-          <p>这是一版带示例内容的样站。标着「示例」的项目、手记和邮箱都是占位，上线前请换成真实的。</p>
-        </aside>
-      </div>
-    </div>
-    <ul class="intro__facts" data-reveal aria-label="站点速览">
-      <li><span>坐标</span><strong>上海</strong></li>
-      <li><span>正在</span><strong>高二</strong></li>
-      <li><span>观测记录</span><strong>{{work_count}}<small> 条</small></strong></li>
-      <li><span>夜航手记</span><strong>{{note_count}}<small> 篇</small></strong></li>
-    </ul>
-  </section>
-
-  <section class="fieldlog wrap section" id="work" aria-labelledby="work-title">
-    <header class="section-head" data-reveal>
-      <p class="section-label"><span class="section-label__no">02</span><span>观测记录 / FIELD LOG</span><span class="section-label__rule" aria-hidden="true"></span></p>
-      <div class="section-head__row">
-        <h2 id="work-title">最近在做的，<br>几件小事。</h2>
-        <p class="section-head__note">不是每一件都称得上「作品」。但它们都从一个真的问题开始。</p>
-      </div>
-    </header>
-    <ol class="records" role="list">
-{{work_rows}}
-    </ol>
-  </section>
-
-  <section class="interlude" aria-label="一句自注">
-    <div class="wrap interlude__inner" data-reveal>
-      <p class="interlude__label"><span aria-hidden="true">✦</span> NOTE TO SELF · 001 <span aria-hidden="true">✦</span></p>
-      <blockquote class="interlude__quote"><p>不着急做大。<br>先做一件<span>明天能打开</span>的小东西。</p></blockquote>
-      <p class="interlude__byline">写给自己，也写给每一个正在开始的人。</p>
-    </div>
-  </section>
-
-  <section class="journal wrap section" id="notes" aria-labelledby="notes-title">
-    <header class="section-head" data-reveal>
-      <p class="section-label"><span class="section-label__no">03</span><span>夜航手记 / NIGHT NOTES</span><span class="section-label__rule" aria-hidden="true"></span></p>
-      <div class="section-head__row">
-        <h2 id="notes-title">还没想明白的，<br>先写下来。</h2>
-        <p class="section-head__note">关于网页、排版，还有社团里学到的那些小事。</p>
-      </div>
-    </header>
-    <div class="journal__grid">
-{{note_cards}}
-    </div>
-  </section>
-
-  <section class="about-teaser wrap section" aria-labelledby="about-teaser-title">
-    <div class="about-teaser__inner" data-reveal>
-      <p class="section-label"><span class="section-label__no">04</span><span>关于 / ABOUT</span><span class="section-label__rule" aria-hidden="true"></span></p>
-      <div class="about-teaser__grid">
-        <h2 id="about-teaser-title">关于我，<br>和这个站。</h2>
-        <div class="about-teaser__body">
-          <p>我是长夜临空，在上海读高二。这里没有很长的履历，只有一些正在学着做好的小事，和一点把页面做得好读的执念。</p>
-          <a class="btn btn--ghost" href="{{base}}/about/">认识一下<span aria-hidden="true">↗</span></a>
+    <section class="stage stage--notes" id="notes" data-stage="notes" aria-labelledby="notes-title" tabindex="-1">
+      <header class="stage-head">
+        <p class="stage-head__kicker"><span class="stage-head__no">01</span><span class="stage-head__rule" aria-hidden="true"></span><span lang="en">NIGHT NOTES</span></p>
+        <div class="stage-head__row">
+          <h2 id="notes-title">夜航手记</h2>
+          <p class="stage-head__count"><strong>{{note_count}}</strong><span>篇<br>手记</span></p>
         </div>
+        <p class="stage-head__lede">关于网页、排版，还有自己做小工具时遇到的事。先把过程写下来，答案可以晚一点到。</p>
+      </header>
+      <div class="log-cards">
+{{note_cards}}
       </div>
-    </div>
-  </section>
+      <div class="stage-outro">
+        <p class="stage-outro__quote">先把过程写下来，<br>答案可以晚一点到。</p>
+        <a href="{{base}}/feed.xml">RSS 订阅全部夜航手记 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="stage stage--download" id="download" data-stage="download" aria-labelledby="download-title" tabindex="-1">
+      <header class="stage-head">
+        <p class="stage-head__kicker"><span class="stage-head__no">02</span><span class="stage-head__rule" aria-hidden="true"></span><span lang="en">DOWNLOADS</span></p>
+        <div class="stage-head__row">
+          <h2 id="download-title">观测档案</h2>
+        </div>
+        <p class="stage-head__lede">放一些真的能带走的小工具。每一个都会写清楚它是什么、从哪里来、怎么用。</p>
+      </header>
+{{download_card}}
+      <p class="stage-foot">文件直接来自这个站，没有短链或跳转。第三方非官方工具，按现状提供。</p>
+    </section>
+  </div>
 </main>

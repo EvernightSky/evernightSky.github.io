@@ -6,12 +6,12 @@ Usage:  python build.py            (also checks that static assets exist)
 
 Sources of truth:
   content/site.json                 name, email, domain, dates
-  content/works/<slug>/meta.json    one field log (plus body.html, specimen.html)
+  content/downloads/<slug>/meta.json one downloadable kit (plus body.html)
   content/notes/<slug>/meta.json    one night note (plus body.html)
   templates/*.html                  page skeletons with {{tokens}}
 
-The generated pages are written next to this file (index.html, work/, notes/,
-about/, 404.html ...).  No third-party packages are needed.
+The generated pages are written next to this file (index.html, notes/,
+about/, downloads/, 404.html ...).  No third-party packages are needed.
 """
 from __future__ import annotations
 
@@ -94,9 +94,9 @@ def load_entries(kind: str):
     return out
 
 
-WORKS = sorted(load_entries("works"), key=lambda e: (e.get("order", 0), e["slug"]))
 NOTES = sorted(load_entries("notes"), key=lambda e: (e.get("order", 0), e["slug"]))
-for _seq in (WORKS, NOTES):
+DOWNLOADS = sorted(load_entries("downloads"), key=lambda e: (e.get("order", 0), e["slug"]))
+for _seq in (NOTES, DOWNLOADS):
     for _e in _seq:
         _e.setdefault("number", "")
 
@@ -153,10 +153,26 @@ SUN_ICON = (
 )
 
 NAV_ITEMS = (
-    ("work", "观测记录", "LOG", href("/#work")),
     ("notes", "夜航手记", "NOTES", href("/#notes")),
+    ("downloads", "观测档案", "DOWNLOADS", href("/#download")),
     ("about", "关于", "ABOUT", href("/about/")),
 )
+
+
+def theme_toggle():
+    return ('<button class="theme-toggle" type="button" data-theme-toggle '
+            'aria-label="切换深浅色主题" title="切换深浅色主题">%s%s</button>' % (MOON_ICON, SUN_ICON))
+
+
+def stage_tabs():
+    """The three-way tab bar shown only below the desktop breakpoint."""
+    items = [("info", "观测者", "INFO"), ("notes", "夜航手记", "NOTES"), ("download", "观测档案", "FILES")]
+    out = []
+    for key, label, en in items:
+        current = ' aria-current="location"' if key == "info" else ''
+        out.append('<a href="#%s" data-stage-link="%s"%s><span>%s</span><small lang="en" aria-hidden="true">%s</small></a>'
+                   % (key, key, current, label, en))
+    return "\n".join(out)
 
 
 def header(active):
@@ -174,10 +190,10 @@ def header(active):
         '<span class="brand__latin" lang="en">EVERNIGHTSKY</span></a>\n'
         '  <div class="site-header__right">\n'
         '    <nav class="site-nav" aria-label="主导航">\n      %s\n    </nav>\n'
-        '    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色主题" title="切换深浅色主题">%s%s</button>\n'
+        '    %s\n'
         '  </div>\n'
         '</header>'
-        % (BASE, BRAND_MARK, SITE["name"], "\n      ".join(links), MOON_ICON, SUN_ICON)
+        % (BASE, BRAND_MARK, SITE["name"], "\n      ".join(links), theme_toggle())
     )
 
 
@@ -189,12 +205,12 @@ def footer():
         '      <div>\n'
         '        <p class="site-footer__word">长夜临空<span class="site-footer__star" aria-hidden="true">✦</span></p>\n'
         '        <p class="site-footer__en" lang="en">EVERNIGHTSKY — THE NIGHT LOG</p>\n'
-        '        <p class="site-footer__tag">一个上海高二学生的观测手记。<br>记录课后的小项目、学校社团，和还在想的问题。</p>\n'
+        '        <p class="site-footer__tag">一个上海高二学生的观测手记。<br>写着网页和排版，也放着做完的小工具。</p>\n'
         '      </div>\n'
         '      <div>\n'
         '        <p class="site-footer__label">INDEX / 目录</p>\n'
         '        <nav class="site-footer__nav" aria-label="页脚导航">'
-        '<a href="%s/#work">观测记录</a><a href="%s/#notes">夜航手记</a><a href="%s/about/">关于我</a>'
+        '<a href="%s/#notes">夜航手记</a><a href="%s/#download">观测档案</a><a href="%s/about/">关于我</a>'
         '<a href="%s/feed.xml">RSS 订阅</a></nav>\n'
         '      </div>\n'
         '      <div>\n'
@@ -214,6 +230,10 @@ def footer():
 
 
 def base_context(active):
+    if active == "home":
+        # The front page is the logbook itself: three columns, no site chrome.
+        return {"base": BASE, "boot_script": BOOT_SCRIPT, "preload": PRELOAD,
+                "atmosphere": ATMOSPHERE, "header": "", "footer": "", "body_class": ""}
     return {
         "base": BASE,
         "boot_script": BOOT_SCRIPT,
@@ -301,7 +321,7 @@ def person_ld(include_address=False):
         "name": SITE["name"],
         "alternateName": SITE["latin"],
         "url": abs_url("/about/"),
-        "description": "长夜临空（EvernightSky），上海的高二学生。这里记录课后的小项目、学校社团，和还没想明白的问题。",
+        "description": "长夜临空（EvernightSky），上海的高二学生。写夜航手记，也做一点网页和小工具。",
         "knowsLanguage": "zh-CN",
     }
     if include_address:
@@ -321,7 +341,7 @@ def breadcrumb_ld(crumbs):
 
 
 # --------------------------------------------------------------------------
-# Hand-built SVG: star chart and three poster plates
+# Hand-built SVG: the compact star map, note covers and the kit diagram
 # --------------------------------------------------------------------------
 
 def sparkle_d(cx, cy, r):
@@ -334,152 +354,240 @@ def sparkle_d(cx, cy, r):
         cx - k, cy - k, cx, cy - r)
 
 
-def chart_svg(works, base):
-    """The hero star map. Three numbered, keyboard-focusable stars link to the log."""
-    pts = [(163, 304), (250, 166), (332, 286)]
-    label_pos = [("start", 181, 311), ("start", 268, 172), ("middle", 332, 322)]
+def chart_svg(base):
+    """A small, original star chart: three stars are links to the three desks."""
+    cx, cy = 200, 176
     ticks = []
     for i in range(72):
         ang = math.radians(i * 5 - 90)
         major = i % 6 == 0
-        r_in = 192 if major else (200 if i % 3 == 0 else 204)
-        x1, y1 = 250 + 214 * math.cos(ang), 250 + 214 * math.sin(ang)
-        x2, y2 = 250 + r_in * math.cos(ang), 250 + r_in * math.sin(ang)
+        r_in = 157 if major else 162
+        r_out = 168 if major else 165
+        x1, y1 = cx + r_in * math.cos(ang), cy + r_in * math.sin(ang)
+        x2, y2 = cx + r_out * math.cos(ang), cy + r_out * math.sin(ang)
         cls = "chart__tick chart__tick--major" if major else "chart__tick"
         ticks.append('<line class="%s" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>' % (cls, x1, y1, x2, y2))
 
-    scatter_pts = [(94, 120), (128, 72), (170, 78), (310, 90), (360, 104), (398, 142),
-                   (418, 214), (410, 300), (372, 352), (300, 398), (230, 410), (168, 396),
-                   (110, 356), (76, 300), (72, 226), (118, 200), (194, 120), (292, 220),
-                   (312, 348), (214, 344), (176, 238), (364, 250)]
-    scatter = "\n".join('<circle class="chart__spark--dim" cx="%d" cy="%d" r="%.1f"/>' % (x, y, 1.15 if i % 3 else 1.6)
-                        for i, (x, y) in enumerate(scatter_pts))
+    scatter = [(33, 76), (66, 43), (121, 31), (310, 33), (352, 54), (371, 134),
+               (364, 245), (331, 309), (267, 331), (63, 313), (30, 234), (53, 168),
+               (138, 166), (240, 190), (311, 205), (158, 316), (182, 80), (350, 191)]
+    stars = "".join(
+        '<circle class="chart__spark%s" cx="%d" cy="%d" r="%.1f"/>'
+        % (" chart__spark--dim" if i % 4 else "", x, y, 1.2 if i % 2 else 1.7)
+        for i, (x, y) in enumerate(scatter)
+    )
 
+    items = [
+        ("notes", 87, 255, "01 手记", "#notes", "夜航手记：%d 篇设计手记" % len(NOTES)),
+        ("download", 300, 86, "02 档案", "#download", "观测档案：中二节奏 B30 成绩图生成器"),
+        ("about", 297, 267, "03 关于", base + "/about/", "关于长夜临空，和这个站"),
+    ]
+    # Small ink plates sit behind the labels so the rings and the constellation
+    # line never cut through the words. Each rectangle covers the label at
+    # both its 20px desktop size and its 22px narrow-screen size, with padding.
+    label_plates = {
+        "notes": ("40", "262.5", "94", "38"),
+        "download": ("252", "93.5", "96", "36.5"),
+        "about": ("250", "275", "94", "35.5"),
+    }
     links = []
-    for i, work in enumerate(works[:3]):
-        cx, cy = pts[i]
-        anchor, lx, ly = label_pos[i]
-        aria = "%s · %s：%s，%s" % (work.get("number", ""), work.get("title", ""), work.get("subtitle", ""), work.get("status", ""))
+    for slug, x, y, label, url, aria in items:
+        px, py, pw, ph = label_plates[slug]
         links.append(
-            '<a class="chart__star" href="%s/work/%s/" aria-label="%s">'
-            '<circle class="chart__star-hit" cx="%d" cy="%d" r="34"/>'
-            '<circle class="chart__star-focus" cx="%d" cy="%d" r="21"/>'
-            '<circle class="chart__star-halo" cx="%d" cy="%d" r="15"/>'
+            '<a class="chart__star" href="%s" aria-label="%s">'
+            '<circle class="chart__star-hit" cx="%d" cy="%d" r="31"/>'
+            '<circle class="chart__star-focus" cx="%d" cy="%d" r="23"/>'
+            '<circle class="chart__star-halo" cx="%d" cy="%d" r="17"/>'
             '<path class="chart__star-core" d="%s"/>'
-            '<text class="chart__star-label" x="%d" y="%d" text-anchor="%s">%s %s</text>'
+            '<rect class="chart__label-plate" x="%s" y="%s" width="%s" height="%s" rx="2"/>'
+            '<text class="chart__star-label" x="%d" y="%d" text-anchor="middle">%s</text>'
             '</a>'
-            % (base, work["slug"], esc(aria), cx, cy, cx, cy, cx, cy, sparkle_d(cx, cy, 7),
-               lx, ly, anchor, esc(work.get("number", "")), esc(work.get("title", "")))
+            % (url, esc(aria), x, y, x, y, x, y, sparkle_d(x, y, 7.5), px, py, pw, ph, x, y + 33, esc(label))
         )
 
-    constellation = "M163 304 250 166 332 286"
-    svg = (
-        '<nav class="chart" aria-label="星图导航：观测记录">\n'
-        '  <svg class="chart__svg" viewBox="0 0 500 500" role="group" aria-label="夜航星图：三颗编号星分别通向三条观测记录。">\n'
-        '    <title>夜航星图：三条观测记录</title>\n'
-        '    <text x="22" y="22" class="chart__coord">31.23°N · 121.47°E</text>\n'
-        '    <text x="478" y="22" text-anchor="end" class="chart__coord">SHEET 001 · 3 STARS</text>\n'
+    return (
+        '<nav class="chart chart--compact" aria-label="星图导航">\n'
+        '  <svg class="chart__svg" viewBox="0 0 400 354" role="group" aria-label="夜航星图：三颗编号星分别通向夜航手记、观测档案与关于我。">\n'
+        '    <title>夜航星图：三颗星，三个去处</title>\n'
         '    <g class="chart__rotor" aria-hidden="true">\n'
-        '      <circle class="chart__ring" cx="250" cy="250" r="214"/>\n'
-        '      <circle class="chart__ring chart__ring--dashed" cx="250" cy="250" r="186"/>\n'
-        '      <circle class="chart__ring chart__ring--inner" cx="250" cy="250" r="126"/>\n'
+        '      <circle class="chart__ring" cx="200" cy="176" r="154"/>\n'
+        '      <circle class="chart__ring chart__ring--dashed" cx="200" cy="176" r="121"/>\n'
+        '      <circle class="chart__ring chart__ring--inner" cx="200" cy="176" r="80"/>\n'
         '      <g>%s</g>\n'
-        '      <path class="chart__cardinal-tick" d="M250 24v24M476 250h-24M250 476v-24M24 250h24"/>\n'
+        '      <path class="chart__cardinal-tick" d="M200 5v18M371 176h-18M200 347v-18M29 176h18"/>\n'
         '    </g>\n'
         '    <g aria-hidden="true">\n'
-        '      <line class="chart__axis" x1="250" y1="48" x2="250" y2="452"/>\n'
-        '      <line class="chart__axis" x1="48" y1="250" x2="452" y2="250"/>\n'
-        '      <circle class="chart__center" cx="250" cy="250" r="2.6"/>\n'
-        '      <circle class="chart__center" cx="250" cy="250" r="13" fill="none"/>\n'
-        '      %s\n'
-        '      <path class="chart__constellation" d="%s"/>\n'
-        '      <path class="chart__ext" d="M332 286 392 206"/>\n'
-        '      <circle class="chart__spark chart__spark--dim" cx="392" cy="206" r="3"/>\n'
-        '      <text x="402" y="211" class="chart__coord">NEXT</text>\n'
-        '    </g>\n'
-        '    %s\n'
+        '      <path class="chart__axis" d="M200 31V321M40 176H360"/>\n'
+        '      <path class="chart__constellation" d="M87 255 300 86 297 267Z"/>\n'
+        '      <circle class="chart__center" cx="200" cy="176" r="3"/>\n'
+        '      <circle class="chart__center" cx="200" cy="176" r="14" fill="none"/>\n'
+         '      %s\n'
+         '    </g>\n'
+         '    <g>\n'
+         '      <rect class="chart__coord-plate" x="12" y="1" width="202" height="29.5" rx="2"/>\n'
+         '      <rect class="chart__coord-plate" x="219.5" y="1" width="169" height="29.5" rx="2"/>\n'
+         '      <text class="chart__coord" x="16" y="22">31.23°N · 121.47°E</text>\n'
+         '      <text class="chart__coord" x="384" y="22" text-anchor="end">FIELD MAP / 001</text>\n'
+         '    </g>\n'
+         '    %s\n'
         '  </svg>\n'
-        '  <p class="chart__cap"><span>FIG. 01 — NIGHT CHART</span><span class="chart__cap-label">点一颗编号星，读一条记录 ↘</span></p>\n'
+        '  <p class="chart__cap"><span>FIG. 01 — THREE STARS</span><span class="chart__cap-label">点一颗星，去往下一站 ↘</span></p>\n'
         '</nav>'
-    ) % ("\n      ".join(ticks), scatter, constellation, "\n    ".join(links))
-    return svg
-
-
-def plate_svg(kind):
-    """Small original drawings for the three list rows (16:9)."""
-    if kind == "board":
-        rows = []
-        for i, y in enumerate((96, 116, 136)):
-            rows.append(
-                '<rect x="34" y="%d" width="119" height="16" rx="1" class="plate__paper--dim"/>'
-                '<circle cx="42" cy="%d" r="1.8" class="plate__accent"/>'
-                '<line x1="50" y1="%d" x2="%d" y2="%d" class="plate__dimline"/>'
-                % (y, y + 8, y + 8, (112 - i * 16), y + 8)
-            )
-        return (
-            '<svg viewBox="0 0 320 180" role="presentation" focusable="false" aria-hidden="true">\n'
-            '  <rect x="20" y="22" width="148" height="136" rx="2" class="plate__paper"/>\n'
-            '  <line x1="34" y1="38" x2="88" y2="38" class="plate__accentline"/>\n'
-            '  <text x="34" y="68" class="plate__big" style="font-family:var(--font-serif);font-size:32px;letter-spacing:.06em">拾光</text>\n'
-            '  <text x="34" y="84" class="plate__small">LOST &amp; FOUND</text>\n'
-            '  %s\n'
-            '  <text x="34" y="164" class="plate__small">03 / CAMPUS</text>\n'
-            '  <g transform="rotate(7 232 88)">\n'
-            '    <rect x="176" y="48" width="118" height="78" rx="2" class="plate__paper"/>\n'
-            '    <text x="190" y="68" class="plate__small" style="fill:var(--accent)">FOUND</text>\n'
-            '    <line x1="190" y1="79" x2="270" y2="79" class="plate__dimline"/>\n'
-            '    <line x1="190" y1="89" x2="248" y2="89" class="plate__dimline"/>\n'
-            '    <line x1="190" y1="101" x2="224" y2="101" class="plate__accentline"/>\n'
-            '  </g>\n'
-            '  <circle cx="216" cy="118" r="27" class="plate__ring"/>\n'
-            '  <path d="M216 104c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11Z" class="plate__accent"/>\n'
-            '  <line x1="237" y1="137" x2="254" y2="155" class="plate__ring plate__ring--accent"/>\n'
-            '  <path d="M292 26l2.3 7.7 7.7 2.3-7.7 2.3-2.3 7.7-2.3-7.7-7.7-2.3 7.7-2.3z" class="plate__accent"/>\n'
-            '  <circle cx="60" cy="168" r="1.5" class="plate__dust"/>\n'
-            '</svg>'
-        ) % "\n  ".join(rows)
-
-    if kind == "wave":
-        return (
-            '<svg viewBox="0 0 320 180" role="presentation" focusable="false" aria-hidden="true">\n'
-            '  <rect x="22" y="16" width="276" height="148" rx="2" class="plate__paper"/>\n'
-            '  <text x="38" y="40" class="plate__small" style="fill:var(--accent)">WANFENG FILM CLUB</text>\n'
-            '  <text x="38" y="78" class="plate__big" style="font-family:var(--font-serif);font-size:32px;letter-spacing:.08em">晚风放映</text>\n'
-            '  <text x="38" y="96" class="plate__small">FRIDAY · 18:30 · ROOM 2F</text>\n'
-            '  <circle cx="248" cy="66" r="39" class="plate__ring plate__ring--accent"/>\n'
-            '  <circle cx="248" cy="66" r="30" class="plate__ring"/>\n'
-            '  <path d="M248 36c1 12 7 18 19 21-12 3-18 9-19 21-1-12-7-18-19-21 12-3 18-9 19-21Z" class="plate__accent"/>\n'
-            '  <path d="M50 120q12-8 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0" class="plate__line"/>\n'
-            '  <path d="M50 134q12-8 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0" class="plate__line" opacity=".65"/>\n'
-            '  <path d="M50 148q12-8 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0" class="plate__dimline"/>\n'
-            '  <circle cx="292" cy="42" r="1.5" class="plate__dust"/>\n'
-            '  <circle cx="54" cy="24" r="1.2" class="plate__dust"/>\n'
-            '</svg>'
-        )
-
-    # orbit — the 25-minute timer
-    return (
-        '<svg viewBox="0 0 320 180" role="presentation" focusable="false" aria-hidden="true">\n'
-        '  <text x="22" y="30" class="plate__small">ONE THING / 25 MIN</text>\n'
-        '  <text x="22" y="66" class="plate__big" style="font-family:var(--font-serif);font-size:30px;letter-spacing:.08em">一小时</text>\n'
-        '  <ellipse cx="220" cy="98" rx="122" ry="37" transform="rotate(-20 220 98)" class="plate__ring"/>\n'
-        '  <ellipse cx="220" cy="98" rx="89" ry="23" transform="rotate(27 220 98)" class="plate__ring" stroke-dasharray="2 5"/>\n'
-        '  <circle cx="220" cy="98" r="50" class="plate__ring"/>\n'
-        '  <path d="M220 48A50 50 0 0 1 267.0 114.3" class="plate__ring plate__ring--accent"/>\n'
-        '  <text x="220" y="110" text-anchor="middle" class="plate__big" style="font-size:43px">25</text>\n'
-        '  <text x="220" y="128" text-anchor="middle" class="plate__small">MINUTES</text>\n'
-        '  <circle cx="220" cy="48" r="4" class="plate__accent"/>\n'
-        '  <circle cx="97" cy="138" r="3" class="plate__accent"/>\n'
-        '  <circle cx="304" cy="126" r="2" class="plate__spark--dim"/>\n'
-        '  <path d="M30 158h260" class="plate__dimline"/>\n'
-        '  <text x="30" y="172" class="plate__small">START · PAUSE · RESET</text>\n'
-        '</svg>'
+        % ("\n        ".join(ticks), stars, "\n    ".join(links))
     )
 
 
-# --------------------------------------------------------------------------
-# Home page pieces
-# --------------------------------------------------------------------------
+def note_cover_svg(n):
+    """Original card illustration for a note. Decorative: the link label carries the meaning."""
+    kind = n.get("cover", "columns")
+    if kind == "columns":
+        return (
+            '<svg class="note-cover" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
+            '<rect class="note-cover__field" width="240" height="240"/>'
+            '<path class="note-cover__grid" d="M80 0V240M160 0V240M0 36H240M0 204H240"/>'
+            '<text class="note-cover__mono" x="14" y="24">N—01 / THREE COLUMNS</text>'
+            '<circle class="note-cover__ring" cx="40" cy="82" r="18"/>'
+            '<path class="note-cover__star" d="%s"/>'
+            '<path class="note-cover__line" d="M18 119h44M18 131h30M18 150h44M18 162h24"/>'
+            '<rect class="note-cover__panel" x="92" y="54" width="56" height="52" rx="4"/>'
+            '<path class="note-cover__accent-line" d="M101 67h20M101 77h35M101 88h27"/>'
+            '<rect class="note-cover__panel" x="92" y="115" width="56" height="63" rx="4"/>'
+            '<path class="note-cover__accent-line" d="M101 129h22M101 140h38M101 151h30"/>'
+            '<path class="note-cover__line" d="M101 162h15"/>'
+            '<circle class="note-cover__ring" cx="199" cy="96" r="31"/>'
+            '<circle class="note-cover__ring note-cover__ring--dashed" cx="199" cy="96" r="22"/>'
+            '<path class="note-cover__star" d="%s"/>'
+            '<path class="note-cover__line" d="M176 150h46M176 161h28"/>'
+            '<rect class="note-cover__chip" x="176" y="173" width="47" height="8" rx="1"/>'
+            '<text class="note-cover__mono" x="14" y="227">NIGHT LOG / STUDY 01</text>'
+            '<circle class="note-cover__dot" cx="224" cy="20" r="3"/>'
+            '</svg>'
+            % (sparkle_d(40, 82, 11), sparkle_d(199, 96, 19))
+        )
+    if kind == "scores":
+        tiles = []
+        for row, ty in enumerate((84, 131)):
+            for col in range(5):
+                tx = 24 + col * 38
+                tiles.append('<rect class="note-cover__tile" x="%d" y="%d" width="32" height="40" rx="2"/>' % (tx, ty))
+                tiles.append('<path class="note-cover__tile-accent" d="M%d %d h12"/>' % (tx + 4, ty + 7))
+                tiles.append('<path class="note-cover__tile-line" d="M%d %d h19M%d %d h12"/>' % (tx + 4, ty + 19, tx + 4, ty + 28))
+                tiles.append('<circle class="note-cover__tile-dot" cx="%d" cy="%d" r="1.8"/>' % (tx + 26, ty + 8))
+        return (
+            '<svg class="note-cover" viewBox="0 0 240 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">'
+            '<rect class="note-cover__field" width="240" height="240"/>'
+            '<path class="note-cover__grid" d="M0 36H240M0 204H240"/>'
+            '<text class="note-cover__mono" x="14" y="24">N—02 / RATING SHEET</text>'
+            '<rect class="note-cover__sheet" x="14" y="52" width="212" height="132" rx="4"/>'
+            '<text class="note-cover__sheet-title" x="24" y="74">BEST 30</text>'
+            '<text class="note-cover__sheet-meta" x="216" y="74" text-anchor="end">LAYOUT</text>'
+            + "".join(tiles) +
+            '<path class="note-cover__line" d="M24 188h68M24 195h42"/>'
+            '<circle class="note-cover__dot" cx="214" cy="190" r="8"/>'
+            '<path class="note-cover__star" d="%s"/>'
+            '<text class="note-cover__mono" x="14" y="227">B30 + NEW 20 / STUDY 02</text>'
+            '</svg>' % sparkle_d(214, 190, 5)
+        )
+    return (
+        '<svg class="note-cover" viewBox="0 0 240 240" aria-hidden="true" focusable="false">'
+        '<rect class="note-cover__field" width="240" height="240"/>'
+        '<circle class="note-cover__ring" cx="120" cy="112" r="56"/>'
+        '<path class="note-cover__star" d="%s"/>'
+        '<text class="note-cover__mono" x="14" y="227">NIGHT LOG</text>'
+        '</svg>' % sparkle_d(120, 112, 31)
+    )
+
+
+def note_cards(notes, base):
+    cards = []
+    for n in notes:
+        slug = n["slug"]
+        cards.append(
+            '<article class="log-card">\n'
+            '  <a class="log-card__link" href="%s/notes/%s/" aria-labelledby="note-title-%s">\n'
+            '    <span class="log-card__cover%s" aria-hidden="true">%s</span>\n'
+            '    <span class="log-card__body">\n'
+            '      <span class="log-card__meta"><span class="log-card__no">%s</span><span>%s</span>%s</span>\n'
+            '      <h3 class="log-card__title" id="note-title-%s">%s</h3>\n'
+            '      <span class="log-card__excerpt">%s</span>\n'
+            '      <span class="log-card__foot"><span><time datetime="%s">%s</time> · %s 阅读</span>'
+            '<span class="log-card__more">读这篇 <span aria-hidden="true">↗</span></span></span>\n'
+            '    </span>\n'
+            '  </a>\n'
+            '</article>'
+            % (base, slug, esc(slug), " log-card__cover--" + esc(n.get("cover", "")), note_cover_svg(n),
+               esc(n.get("number", "")), esc(n.get("category", "")), sample_tag(n, "示例手记", "log-card__sample"),
+               esc(slug), esc(n["title"]), esc(n.get("excerpt", "")), esc(n["date_iso"]), esc(n["date"]),
+               esc(n.get("reading", "")))
+        )
+    return "\n".join(cards)
+
+
+def kit_plate_svg():
+    """An abstract layout study for the score sheet. Deliberately not a software screenshot."""
+    cards = []
+    for ty in (42, 96):
+        for col in range(5):
+            tx = 184 + col * 73
+            cards.append('<rect class="kp-card__bg" x="%d" y="%d" width="64" height="46" rx="2"/>' % (tx, ty))
+            cards.append('<path class="kp-card__bar" d="M%d %d h64"/>' % (tx, ty + 2))
+            cards.append('<path class="kp-card__line" d="M%d %d h18M%d %d h31M%d %d h23"/>' % (tx + 7, ty + 14, tx + 7, ty + 25, tx + 7, ty + 34))
+            cards.append('<circle class="kp-card__dot" cx="%d" cy="%d" r="3"/>' % (tx + 52, ty + 14))
+    return (
+        '<svg class="kp-svg" viewBox="0 0 560 180" role="img" aria-label="成绩排版示意图：左侧写着 B30，右侧是五列成绩卡片和评分条。">'
+        '<rect class="kp-field" x="1" y="1" width="558" height="178" rx="4"/>'
+        '<path class="kp-rule" d="M172 24V150"/>'
+        '<text class="kp-mono" x="24" y="27">CHUNITHM · RATING SHEET</text>'
+        '<text class="kp-title" x="20" y="77">B30</text>'
+        '<text class="kp-small" x="24" y="98">BEST 30 + NEW 20</text>'
+        '<g class="kp-chips"><rect x="24" y="111" width="32" height="16" rx="2"/><rect x="62" y="111" width="44" height="16" rx="2"/><rect x="112" y="111" width="40" height="16" rx="2"/></g>'
+        '<text class="kp-chip-text" x="32" y="122">B30</text>'
+        '<text class="kp-chip-text" x="70" y="122">B50</text>'
+        '<text class="kp-chip-text" x="119" y="122">NEXT</text>'
+        '<text class="kp-mono kp-mono--dim" x="24" y="166">NOT A SCREENSHOT / STUDY</text>'
+        '<text class="kp-mono kp-mono--dim" x="184" y="166">LAYOUT STUDY · ORIGINAL DRAWING</text>'
+        '%s'
+        '</svg>'
+        % "".join(cards)
+    )
+
+
+def download_buttons(d):
+    out = []
+    for item in d.get("downloads", []):
+        label = "下载 %s 版 %s（%s）" % (item["platform"], item["format"], item["size"])
+        out.append(
+            '<a class="dl-btn" href="%s/assets/downloads/%s" download="%s" aria-label="%s">'
+            '<span class="dl-btn__platform">%s</span>'
+            '<span class="dl-btn__req">%s</span>'
+            '<span class="dl-btn__format">%s</span>'
+            '<span class="dl-btn__size">%s <span class="dl-btn__arrow" aria-hidden="true">↓</span></span>'
+            '</a>'
+            % (BASE, esc(item["file"]), esc(item["file"]), esc(label), esc(item["platform"]),
+               esc(item.get("req", "")), esc(item["format"]), esc(item["size"]))
+        )
+    return "\n".join(out)
+
+
+def download_card(d):
+    flags = "".join("<li>%s</li>" % esc(flag) for flag in d.get("flags", []))
+    return (
+        '<article class="kit-card" aria-labelledby="kit-title">\n'
+        '  <div class="kit-card__top"><span>FIELD KIT — %s</span><span class="kit-card__ver">%s</span></div>\n'
+        '  <h3 class="kit-card__title" id="kit-title">%s</h3>\n'
+        '  <p class="kit-card__sub">%s <span lang="en">%s</span></p>\n'
+        '  <figure class="kit-plate">%s<figcaption>成绩排版示意 · 原创绘制，不是软件截图</figcaption></figure>\n'
+        '  <p class="kit-card__summary">%s</p>\n'
+        '  <ul class="kit-card__flags" aria-label="功能标签">%s</ul>\n'
+        '  <div class="kit-card__actions">\n%s\n  </div>\n'
+        '  <p class="kit-card__fine">第三方非官方工具 · 请只用它整理和分享自己的成绩</p>\n'
+        '  <a class="kit-card__more" href="%s/downloads/%s/"><span>安装步骤、数据来源与校验值</span> <span aria-hidden="true">↗</span></a>\n'
+        '</article>'
+        % (esc(d.get("number", "")), esc(d.get("version", "")), esc(d["title"]), esc(d.get("subtitle", "")),
+           esc(d.get("package", "")), kit_plate_svg(), esc(d.get("home_summary", "")), flags,
+           download_buttons(d), BASE, esc(d["slug"]))
+    )
+
 
 def sample_tag(entry, label, css="tag tag--sample"):
     """Small inline marker for sample content; disappears for real entries."""
@@ -498,54 +606,6 @@ def sample_banner(entry, label):
             '<span class="sample-banner__k">%s</span><p>%s</p></aside></div>'
             % (label, esc(entry.get("sample_note", ""))))
 
-
-def work_rows(works, base):
-    rows = []
-    for w in works:
-        rows.append(
-            '<li class="record" id="%s">\n'
-            '  <a class="record__link" href="%s/work/%s/" aria-labelledby="rec-title-%s">\n'
-            '    <span class="record__idx" aria-hidden="true">%s</span>\n'
-            '    <div class="record__main">\n'
-            '      <p class="record__kicker"><span>%s</span>%s</p>\n'
-            '      <h3 class="record__title" id="rec-title-%s">%s<span class="record__sub">%s</span></h3>\n'
-            '      <p class="record__desc">%s</p>\n'
-            '      <p class="record__meta">%s</p>\n'
-            '    </div>\n'
-            '    <span class="record__plate" aria-hidden="true">%s</span>\n'
-            '    <span class="record__arrow" aria-hidden="true">↗</span>\n'
-            '  </a>\n'
-            '</li>'
-            % (esc(w["slug"]), base, w["slug"], esc(w["slug"]), esc(w.get("number", "")),
-               esc(w.get("kicker", "")), sample_tag(w, "示例"), esc(w["slug"]), esc(w["title"]), esc(w.get("subtitle", "")),
-               esc(w.get("card_desc", "")), esc(w.get("card_meta", "")), plate_svg(w.get("plate", "orbit")))
-        )
-    return "\n".join(rows)
-
-
-def note_cards(notes, base):
-    cards = []
-    for n in notes:
-        cards.append(
-            '<article class="note-card">\n'
-            '  <p class="note-card__meta"><span class="note-card__no">%s</span><span>%s</span>'
-            '<span class="sep" aria-hidden="true">/</span><time datetime="%s">%s</time>'
-            '<span class="sep" aria-hidden="true">/</span><span>%s</span></p>\n'
-            '  <h3 class="note-card__title"><a class="note-card__link" href="%s/notes/%s/">%s</a></h3>\n'
-            '  <p class="note-card__deck">%s</p>\n'
-            '  <p class="note-card__foot"><span>文 / 长夜临空</span>%s'
-            '<span class="note-card__more">读这篇 <i aria-hidden="true">↗</i></span></p>\n'
-            '</article>'
-            % (esc(n.get("number", "")), esc(n.get("category", "")), esc(n["date_iso"]), esc(n["date"]),
-               esc(n.get("reading", "")), base, n["slug"], esc(n["title"]), esc(n.get("excerpt", "")),
-               sample_tag(n, "示例手记", ""))
-        )
-    return "\n".join(cards)
-
-
-# --------------------------------------------------------------------------
-# Entry pages: table of contents, pager
-# --------------------------------------------------------------------------
 
 def toc_html(body):
     entries = []
@@ -570,7 +630,6 @@ def toc_html(body):
 
 def pager_html(entries, index, kind):
     parts = []
-    # The label logic calls this collection "works", but its URL folder is "work".
     folder = "work" if kind == "works" else kind
     if index > 0:
         prev = entries[index - 1]
@@ -590,7 +649,6 @@ def pager_html(entries, index, kind):
         )
     if not parts:
         return ""
-    # With a single link, CSS grid places the "next" link in the right column.
     return "\n    ".join(parts)
 
 
@@ -601,7 +659,7 @@ def pager_html(entries, index, kind):
 def build_home():
     head = head_extra(
         og_title="长夜临空 EvernightSky — 夜航观测手记",
-        og_description="上海高二在读。这里记录课后的小项目、学校社团，还有一些还没想明白的问题。",
+        og_description="上海高二在读。把夜航手记和观测档案摊成三栏：读设计笔记，带走一个刚做完的小工具。",
         og_image="assets/og/home.jpg",
         og_image_alt="深墨蓝夜色上的星图与「长夜临空」四个大字，橙色的四芒星标注着 EvernightSky。",
         canonical=abs_url("/"),
@@ -626,65 +684,79 @@ def build_home():
             breadcrumb_ld([("首页", abs_url("/"))]),
         ],
     )
+    if not DOWNLOADS:
+        raise RuntimeError("The home page needs at least one entry in content/downloads.")
     ctx = {
-        "chart": chart_svg(WORKS, BASE),
-        "work_rows": work_rows(WORKS, BASE),
+        "chart": chart_svg(BASE),
         "note_cards": note_cards(NOTES, BASE),
-        "work_count": len(WORKS),
-        "note_count": len(NOTES),
+        "note_count": "%02d" % len(NOTES),
+        "download_card": download_card(DOWNLOADS[0]),
+        "stage_tabs": stage_tabs(),
+        "theme_toggle": theme_toggle(),
+        "brand_mark": BRAND_MARK,
+        "name": SITE["name"],
+        "latin": SITE["latin"],
+        "year": UPDATED[:4],
     }
     return full_page(
-        "home", ctx, None,
+        "home", ctx, "home",
         "长夜临空 EvernightSky｜夜航观测手记",
         SITE["description"],
-        head,
+        head, body_class="home-page",
     )
 
 
-def build_work_pages():
+def build_download_pages():
     pages = {}
-    for i, w in enumerate(WORKS):
-        page_url = abs_url("/work/%s/" % w["slug"])
+    for i, d in enumerate(DOWNLOADS):
+        page_url = abs_url("/downloads/%s/" % d["slug"])
         head = head_extra(
-            og_title="%s · %s" % (w["title"], w.get("subtitle", "")),
-            og_description=w.get("seo_description", w.get("deck", "")),
-            og_image=w["og_image"],
-            og_image_alt="%s「%s」的分享图：深墨蓝夜色上的标题与简介，右侧是一张原创界面草图（不是截图）。" % (w["title"], w.get("subtitle", "")),
+            og_title="%s · %s" % (d["title"], d.get("subtitle", "")),
+            og_description=d.get("seo_description", d.get("deck", "")),
+            og_image=d["og_image"],
+            og_image_alt="「%s」的下载分享图：深墨蓝底上的标题、简介和两个平台标签，右侧是一张原创的成绩卡排版示意。" % d["title"],
             canonical=page_url,
             og_type="article",
+            article_published=None,
             jsonld=[
                 {
                     "@context": "https://schema.org",
-                    "@type": "CreativeWork",
-                    "@id": page_url + "#entry",
-                    "name": "%s：%s" % (w["title"], w.get("subtitle", "")),
-                    "headline": "%s：%s" % (w["title"], w.get("subtitle", "")),
+                    "@type": "SoftwareApplication",
+                    "@id": page_url + "#software",
+                    "name": "%s（%s）" % (d["title"], d.get("package", d["slug"])),
+                    "alternateName": d.get("package", d["slug"]),
                     "url": page_url,
-                    "description": w.get("seo_description", w.get("deck", "")),
+                    "description": d.get("seo_description", d.get("deck", "")),
+                    "softwareVersion": d.get("version", "").lstrip("v"),
+                    "applicationCategory": "UtilitiesApplication",
+                    "operatingSystem": "Windows x64; Android 7.0+ (arm64-v8a)",
                     "inLanguage": "zh-CN",
-                    "creator": {"@id": PERSON_ID},
-                    "image": abs_url("/" + w["og_image"]),
-                    "genre": w.get("kicker", ""),
-                    "creativeWorkStatus": w.get("status", ""),
+                    "dateModified": UPDATED,
+                    "featureList": d.get("flags", []),
+                    "downloadUrl": [abs_url("/assets/downloads/" + item["file"]) for item in d.get("downloads", [])],
+                    "author": {"@id": PERSON_ID},
+                    "image": abs_url("/" + d["og_image"]),
                 },
-                breadcrumb_ld([("首页", abs_url("/")), ("观测记录", abs_url("/#work")), (w["title"], page_url)]),
+                breadcrumb_ld([("首页", abs_url("/")), ("观测档案", abs_url("/#download")), (d["title"], page_url)]),
             ],
         )
         facts = "\n".join(
             "<div><dt>%s</dt><dd>%s</dd></div>" % (esc(label), esc(value))
-            for label, value in w.get("facts", [])
+            for label, value in d.get("facts", [])
+        )
+        checksum_rows = "\n".join(
+            '<div><dt>%s</dt><dd><code>%s</code></dd></div>' % (esc(item["file"]), esc(item["sha256"]))
+            for item in d.get("downloads", [])
         )
         ctx = {
-            "title": w["title"], "number": w.get("number", ""), "kicker": w.get("kicker", ""),
-            "subtitle": w.get("subtitle", ""), "deck": w.get("deck", ""), "facts": facts,
-            "sample_note": w.get("sample_note", ""), "specimen": w.get("specimen", ""),
-            "sample_tag": sample_tag(w, "示例内容"), "sample_banner": sample_banner(w, "示例内容"),
-            "visual_caption": w.get("visual_caption", ""), "toc": toc_html(w["body"]),
-            "body": w["body"], "pager": pager_html(WORKS, i, "works"),
+            "title": d["title"], "number": d.get("number", ""), "subtitle": d.get("subtitle", ""),
+            "version": d.get("version", ""), "deck": d.get("deck", ""), "facts": facts,
+            "downloads": download_buttons(d), "checksum_rows": checksum_rows,
+            "toc": toc_html(d["body"]), "body": d["body"], "pager": pager_html(DOWNLOADS, i, "downloads"),
         }
-        pages["work/%s/index.html" % w["slug"]] = full_page(
-            "work", ctx, "work", w.get("seo_title", w["title"]),
-            w.get("seo_description", w.get("deck", "")), head,
+        pages["downloads/%s/index.html" % d["slug"]] = full_page(
+            "download", ctx, "downloads", d.get("seo_title", d["title"]),
+            d.get("seo_description", d.get("deck", "")), head,
         )
     return pages
 
@@ -712,6 +784,7 @@ def build_note_pages():
                     "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
                     "description": n.get("seo_description", n.get("deck", "")),
                     "datePublished": n.get("date_iso"),
+                    "dateModified": n.get("date_iso"),
                     "inLanguage": "zh-CN",
                     "author": {"@id": PERSON_ID},
                     "image": abs_url("/" + n["og_image"]),
@@ -785,7 +858,7 @@ def build_404():
 
 def build_sitemap():
     urls = [abs_url("/"), abs_url("/about/")]
-    urls += [abs_url("/work/%s/" % w["slug"]) for w in WORKS]
+    urls += [abs_url("/downloads/%s/" % d["slug"]) for d in DOWNLOADS]
     urls += [abs_url("/notes/%s/" % n["slug"]) for n in sorted(NOTES, key=lambda e: e["date_iso"], reverse=True)]
     rows = "\n".join(
         "  <url><loc>%s</loc><lastmod>%s</lastmod></url>" % (esc(u), UPDATED) for u in urls
@@ -824,7 +897,7 @@ def build_feed():
         '  <channel>\n'
         '    <title>夜航手记 · 长夜临空</title>\n'
         '    <link>%s</link>\n'
-        '    <description>关于网页、排版，还有社团里学到的那些小事。</description>\n'
+        '    <description>关于网页、排版，还有自己做小工具时遇到的事。</description>\n'
         '    <language>zh-CN</language>\n'
         '    <lastBuildDate>%s</lastBuildDate>\n'
         '    <atom:link href="%s" rel="self" type="application/rss+xml"/>\n'
@@ -863,13 +936,15 @@ def build_manifest():
 # --------------------------------------------------------------------------
 
 REQUIRED_STATIC = [
-    "assets/css/site.css", "assets/js/site.js", "assets/images/grain.png",
+    "assets/css/site.css", "assets/css/nightlog.css", "assets/js/site.js", "assets/images/grain.png",
     "assets/fonts/noto-serif-sc-600.woff2", "assets/fonts/noto-sans-sc-400.woff2",
     "assets/fonts/noto-sans-sc-600.woff2", "assets/fonts/cormorant-garamond-italic-500.woff2",
     "assets/fonts/ibm-plex-mono-400.woff2", "assets/fonts/ibm-plex-mono-500.woff2",
     "assets/icons/favicon.svg", "assets/icons/favicon-32.png", "assets/icons/apple-touch-icon.png",
     "assets/icons/icon-192.png", "assets/icons/icon-512.png",
     "assets/og/home.jpg", "assets/og/about.jpg",
+    "assets/og/download-chunithm-b30.jpg",
+    "assets/downloads/chunithm-b30-win64.zip", "assets/downloads/chunithm-b30-android.apk",
 ]
 
 
@@ -881,7 +956,7 @@ def main():
 
     outputs = {}
     outputs["index.html"] = build_home()
-    outputs.update(build_work_pages())
+    outputs.update(build_download_pages())
     outputs.update(build_note_pages())
     outputs["about/index.html"] = build_about()
     outputs["404.html"] = build_404()
@@ -890,14 +965,12 @@ def main():
     outputs["robots.txt"] = build_robots()
     outputs["site.webmanifest"] = build_manifest()
 
-    # Fail the build rather than shipping raw template tokens to visitors.
     unresolved = [rel for rel, text in outputs.items()
                   if rel.endswith((".html", ".xml")) and TOKEN_RE.search(text)]
     if unresolved:
         print("Unresolved template tokens in: " + ", ".join(unresolved), file=sys.stderr)
         return 1
 
-    # Remove pages produced by a previous build that no longer exist (renamed slugs etc.).
     manifest_path = ROOT / ".build-manifest.json"
     previous = []
     if manifest_path.exists():
@@ -924,7 +997,6 @@ def main():
         json.dumps({"generated_by": "build.py", "files": sorted(outputs)}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8", newline="\n",
     )
-    # Keep GitHub Pages from running Jekyll (harmless elsewhere).
     nojekyll = ROOT / ".nojekyll"
     if not nojekyll.exists():
         nojekyll.write_text("", encoding="utf-8")
@@ -934,12 +1006,12 @@ def main():
         print("  " + rel)
 
     missing = [p for p in REQUIRED_STATIC if not (ROOT / p).exists()]
-    for w in WORKS:
-        if not (ROOT / w["og_image"]).exists():
-            missing.append(w["og_image"])
     for n in NOTES:
         if not (ROOT / n["og_image"]).exists():
             missing.append(n["og_image"])
+    for d in DOWNLOADS:
+        if not (ROOT / d["og_image"]).exists():
+            missing.append(d["og_image"])
     if missing:
         print("\nMissing static assets (run the font/icon/OG tools first):")
         for p in dict.fromkeys(missing):

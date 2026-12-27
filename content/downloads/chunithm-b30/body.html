@@ -1,0 +1,76 @@
+    <section class="chapter" aria-labelledby="what">
+      <p class="chapter__no" aria-hidden="true">01</p>
+      <h2 id="what">这是什么</h2>
+      <p class="lead">「中二节奏 B30」是一个非官方的《中二节奏》（CHUNITHM）成绩图生成器。它读取你自己账号里的成绩，在本地整理、计算，再排成一张 2080 像素宽的成绩长图。</p>
+      <p>它支持 <strong>B30</strong>、<strong>B50</strong> 和 <strong>NEXT</strong> 三种模式：B30 看旧曲里最好的三十个成绩；B50 把本版本的 NEW 20 也放进来，按五十首计算玩家 Rating；NEXT 把当前 BEST 30 与 NEW 20 合并重排，看看下一版本的 BEST 30 会是什么样。</p>
+      <p>成绩图是白底、蓝黑字的长图，五列排开曲目卡片，有曲绘与难度信息、分数、评级和单曲 Rating；B50 会分成 BEST 30 与 NEW 20 两区，底部 RATING 分布只分析 BEST 30。配色有 <code>azure</code>、<code>rose</code>、<code>violet</code>、<code>emerald</code> 四套，可在 Windows 程序和 Android App 里选择。</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="first">
+      <p class="chapter__no" aria-hidden="true">02</p>
+      <h2 id="first">下载前先看</h2>
+      <ul class="prose-list">
+        <li><strong>Windows 版</strong>是一个 45.9 MiB 的 ZIP，里面已经是打包好的程序，不需要安装 Python。解压后请保留整个文件夹，不能只单独拿走 <code>.exe</code>。</li>
+        <li><strong>Android 版</strong>是 36.6 MiB 的 APK，<strong>Android 7.0+、arm64-v8a</strong> 适用。它是自行签名的安装包，版本 1.0.0。</li>
+        <li><strong>不是官方发布</strong>，也不与游戏或数据源有任何授权关系。它只会读取你提供凭证的那个账号；整理好自己的成绩，做个人分享就好。</li>
+        <li>文件没有付费或广告。两件文件都比较大，下载后请先核对本页末尾的 SHA-256。</li>
+      </ul>
+    </section>
+
+    <section class="chapter" aria-labelledby="windows">
+      <p class="chapter__no" aria-hidden="true">03</p>
+      <h2 id="windows">Windows：解压整个文件夹再运行</h2>
+      <p>先确定系统是 <strong>64 位 Windows</strong>。把 <code>chunithm-b30-win64.zip</code> 整个解压到一个你找得到的位置，例如新建一个文件夹。压缩包里的 <code>README.md</code> 有完整的中文使用说明。</p>
+      <p>进入解压后的 <code>dist\chunithm-b30\</code>，双击 <code>chunithm-b30.exe</code>。它会打开一个终端窗口，按提示选择数据源、登录或填写自己的信息，再选模式与主题。运行前不要改动旁边的 <code>_internal</code> 文件夹，也不要只把 <code>.exe</code> 移到桌面。</p>
+      <p>压缩包里还有另一个文件夹 <code>dist\chunithm-b30-logout\</code>。以后若想清除这个程序保存在本机的 Otogame 登录凭证，运行其中的 <code>chunithm-b30-logout.exe</code>；它不会退出你浏览器里的 Otogame 登录。</p>
+      <p>Windows 版没有购买代码签名证书，系统可能提示「发布者不明」或类似警告。先按本页的 SHA-256 确认拿到的是完整文件；如果不放心，就不要运行。</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="android">
+      <p class="chapter__no" aria-hidden="true">04</p>
+      <h2 id="android">Android：确认系统版本与架构</h2>
+      <p>Android 版是包名 <code>com.shlil.chunithmb30</code>、版本 <code>1.0.0</code> 的原生 App，内置本地 Python 核心。它<strong>只提供 arm64-v8a 版本</strong>，需要 Android 7.0 或更高版本。安装前，请在系统设置里确认机型与架构；不符合就不要强行安装。</p>
+      <p>下载 APK 后，如果系统提示不允许安装未知来源应用，请只在你信任这次的 APK 后，按系统提示允许这一次安装。首次打开要花几秒初始化，之后选择数据源与模式、生成成绩图。图片默认保存到 <code>Pictures/ChunithmB30</code>，导出的 JSON 默认在 <code>Download/ChunithmB30</code>；App 也可以保存到相册、分享、导出 JSON。</p>
+      <p>Otogame 可在 App 内用网页登录自动获取 token，也可以手动粘贴；过期会自动刷新。登录凭证与设置只保存在 App 的私有目录中，可从界面里「清除登录凭证」。</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="sources">
+      <p class="chapter__no" aria-hidden="true">05</p>
+      <h2 id="sources">成绩从哪里来</h2>
+      <p>在 Windows 程序或 App 里选择一个数据源：</p>
+      <ul class="prose-list">
+        <li><strong>chunirec</strong>：在 chunirec 的设置页生成自己的 API token，再输入用户名与 token。</li>
+        <li><strong>Otogame</strong>：按程序提示用浏览器登录并粘贴回跳地址，或直接填写 access token。不要使用游戏账号密码，程序也不支持这种登录。</li>
+        <li><strong>水鱼查分（cnprober）</strong>：面向国服成绩，按水鱼用户名或绑定的 QQ 号查询。</li>
+        <li><strong>手动成绩、自定义 JSON、演示数据</strong>：不连接账号时，可以每行输入「曲名 成绩 [难度]」，或读取本地 JSON。内置 demo 只用于预览版式。</li>
+      </ul>
+      <p>工具内置一份日服谱面定数表，共 <strong>1713 首曲目、6966 张谱面</strong>，来自玩家侧整理，用来计算单曲 Rating。定数随版本更新，可能过时，只供参考。除了读取你选定的数据源，出图过程在本地完成。</p>
+      <p>用户名、token 与登录链接都是凭证。不要把 token、带 code 的回跳地址或你的成绩文件交给不认识的人。</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="modes">
+      <p class="chapter__no" aria-hidden="true">06</p>
+      <h2 id="modes">B30、B50 与下版本预测</h2>
+      <p>单曲 Rating 由谱面定数与分数补正相加得到，再截断到两位小数。完整的 BEST 50 玩家 Rating 是 BEST 30 与 NEW 20 的单曲 Rating 总和除以 50。程序按现行规则计算，但规则或定数若调整，仍请以官方信息为准。</p>
+      <ul class="prose-list">
+        <li><strong>B30：</strong>只生成旧曲 BEST 30。此时右上角显示的是 BEST 30 的<strong>参考均值</strong>（三十个单曲 Rating 之和除以 30），不是五十首的玩家 Rating。</li>
+        <li><strong>B50：</strong>在 BEST 30 之外再生成 NEW 20 一区，并按五十首给出玩家 Rating。</li>
+        <li><strong>NEXT：</strong>把当前 BEST 30 的成绩与当前 NEW 20 的成绩都当作旧曲，按单曲 Rating 重新取前三十，得到下一版本 BEST 30 的预测。此时右上角是<strong>下版本 B30 均值</strong>，也不是正式的玩家 Rating——真正的新版本 Rating 仍需要下一版 NEW 20 的成绩。</li>
+      </ul>
+      <p>另外，Otogame 非高级会员需要从游玩历史里取成绩，可以按提示缩短 playlog 的读取范围，避开第三方接口的频次限制。</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="notes">
+      <p class="chapter__no" aria-hidden="true">07</p>
+      <h2 id="notes">已知限制与使用分寸</h2>
+      <ul class="prose-list">
+        <li><strong>非官方、可能失效。</strong>第三方数据源的接口、登录方式或成绩规则改变时，工具可能需要更新；预测模式只重排已有成绩，不预测你还没打出的新曲成绩。</li>
+        <li><strong>只供个人整理。</strong>只使用自己的账号和自己的成绩，不要共享账号、代打或把别人的成绩伪装成自己的。曲目、曲绘与相关名称的权利属于 SEGA 和各曲目作者。</li>
+        <li><strong>签名与安全提示。</strong>Android APK 为自行签名，Windows 程序没有商业代码签名。系统提醒并不等于病毒，但一个提醒也不能证明安全；核对 SHA-256 只确认文件完整，不代替查毒。来源或内容让你犹豫时，请直接不运行。</li>
+        <li><strong>数据保留。</strong>Windows 版把 Otogame 凭证存在本机缓存目录；Android 版存在 App 私有目录。可分别用独立登出程序或 App 内的「清除登录凭证」清理。清除本程序缓存不等于退出 Otogame 网页。</li>
+      </ul>
+      <div class="note-box">
+        <p class="note-box__label">校验与更多说明</p>
+        <p>两件文件的 SHA-256 在上方「校验值」中，展开即可复制。Windows 压缩包里的 <code>README.md</code> 提供了更详细的命令行参数、数据源设置与排错步骤；网页上方展示的成绩卡只是排版示意，不是软件截图或真实玩家成绩。</p>
+      </div>
+    </section>

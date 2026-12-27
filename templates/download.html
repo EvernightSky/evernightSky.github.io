@@ -1,0 +1,30 @@
+<main id="main" class="entry entry--download" tabindex="-1">
+  <div class="wrap"><nav class="crumbs" aria-label="面包屑"><a href="{{base}}/"><span aria-hidden="true">←</span> 首页</a><span aria-hidden="true">/</span><a href="{{base}}/#download">观测档案</a><span aria-hidden="true">/</span><span aria-current="page">{{title}}</span></nav></div>
+  <header class="entry-hero wrap">
+    <p class="eyebrow"><span class="eyebrow__tag">FIELD KIT — {{number}}</span><span aria-hidden="true">/</span><span>可下载 · {{version}}</span></p>
+    <h1 class="entry-title">{{title}}<span class="entry-title__sub">{{subtitle}}</span></h1>
+    <div class="entry-hero__grid">
+      <p class="entry-deck">{{deck}}</p>
+      <dl class="facts">{{facts}}</dl>
+    </div>
+  </header>
+  <section class="kit-downloads--detail wrap" aria-labelledby="get-kit-title">
+    <div class="kit-downloads__head"><p class="kit-downloads__label"><span>GET THE KIT</span> / 下载</p><h2 id="get-kit-title">带走这一份观测工具</h2></div>
+    <div class="kit-downloads__buttons">
+{{downloads}}
+    </div>
+    <p class="kit-downloads__fine">第三方非官方工具，不是游戏官方发布。APK 为自行签名，Android 安装时可能需要允许本来源。下载即表示你了解：只整理、分享自己的成绩。</p>
+    <details class="sha-details">
+      <summary>校验值 / SHA-256 <span>核对下载是否完整</span></summary>
+      <p class="sha-details__hint">下载完成后，用系统自带的校验工具对比下面的 SHA-256。校验可以确认文件完整，不能替代查毒；不确定来源时，请不要在设备上运行可执行文件。</p>
+      <dl class="sha-details__list">{{checksum_rows}}</dl>
+    </details>
+  </section>
+  <div class="wrap entry-layout">
+{{toc}}
+    <article class="prose">
+{{body}}
+    </article>
+  </div>
+  <div class="wrap"><footer class="entry-footer"><nav class="entry-pager" aria-label="更多观测档案">{{pager}}</nav><p class="entry-footer__back"><a href="{{base}}/#download"><span aria-hidden="true">←</span> 回到观测档案</a></p></footer></div>
+</main>

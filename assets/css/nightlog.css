@@ -1,0 +1,284 @@
+/* ==========================================================================
+   EvernightSky — the three-desk logbook, added 2026-12-27
+   Loaded after site.css. Home becomes three independently scrolling columns
+   on wide screens, and three tabs on small ones. All illustrations are
+   original inline SVG; colours come from the existing Night / Daylight tokens.
+   ========================================================================== */
+
+/* ---------- 01. The front page: a logbook spread across three desks ---------- */
+body.home-page { height: 100dvh; overflow: hidden; }
+.home-page .atmosphere {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.home-page .atmosphere__stars { width: 100%; height: 100%; }
+.logbook { height: 100dvh; }
+.logbook__grid {
+  display: grid;
+  grid-template-columns: clamp(280px, 23vw, 350px) minmax(0, 1fr) minmax(0, 1.04fr);
+  width: 100%;
+  max-width: 1600px;
+  height: 100dvh;
+  margin-inline: auto;
+  border-inline: 1px solid var(--line);
+}
+.logbook__grid > .stage {
+  min-width: 0;
+  min-height: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 91%, transparent);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.logbook__grid > .stage + .stage { border-left: 1px solid var(--line); }
+.logbook__grid > .stage::-webkit-scrollbar { width: 8px; }
+.logbook__grid > .stage::-webkit-scrollbar-track { background: transparent; }
+.logbook__grid > .stage::-webkit-scrollbar-thumb { background: var(--line-strong); border: 2px solid transparent; background-clip: padding-box; border-radius: 99px; }
+.logbook__mobile, .stage-tabs { display: none; }
+html:not(.js) body.home-page { height: auto; overflow: visible; }
+html:not(.js) .logbook { height: auto; }
+
+/* ---------- 02. Left desk: the observer card ---------- */
+.stage--info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 2.6vw, 2.25rem) clamp(1.3rem, 2.4vw, 2rem) 1.25rem;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+}
+.info__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; margin-bottom: clamp(1.25rem, 2.8vh, 2rem); }
+.info__kicker { font-family: var(--font-mono); font-size: 0.64rem; line-height: 1.8; letter-spacing: 0.13em; color: var(--ink-3); white-space: nowrap; }
+.info__kicker span { color: var(--accent); }
+.info__seal { display: grid; place-items: center; width: 4.4rem; height: 4.4rem; margin-bottom: 1rem; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--accent-wash); flex: none; }
+.info__seal .brand__mark { width: 2.35rem; height: 2.35rem; }
+.info__place { font-size: 0.8rem; letter-spacing: 0.2em; line-height: 1.7; color: var(--accent); }
+.info__name { margin-top: 0.2rem; font-family: var(--font-serif); font-weight: 600; font-size: clamp(2.6rem, 4.1vw, 3.7rem); line-height: 1.18; letter-spacing: 0.07em; white-space: nowrap; color: var(--ink); }
+.info__latin { margin-top: 0.25rem; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.95rem, 3vw, 2.5rem); line-height: 1.25; letter-spacing: 0.015em; color: var(--gold); }
+.info__latin em { font-style: italic; }
+.info__bio { margin-top: 1rem; max-width: 24em; color: var(--ink-2); font-size: 0.93rem; line-height: 1.95; }
+.info__now { width: 100%; margin-top: 1.2rem; padding-top: 0.85rem; border-top: 1px solid var(--line); }
+.info__label { font-family: var(--font-mono); font-size: 0.6rem; line-height: 1.8; letter-spacing: 0.13em; color: var(--ink-3); }
+.info__now .info__label + p { margin-top: 0.3rem; color: var(--ink-2); font-size: 0.83rem; line-height: 1.85; }
+.info__now a { white-space: nowrap; }
+.info__nav { width: 100%; margin-top: 1.1rem; }
+.info__index { margin-top: 0.4rem; border-top: 1px solid var(--line-strong); }
+.info__index li { border-bottom: 1px solid var(--line); }
+.info__link { display: flex; align-items: center; gap: 0.55rem; min-height: 2.95rem; padding: 0.45rem 0.15rem; color: var(--ink); text-decoration: none; transition: background-color 0.2s, color 0.2s; }
+.info__link-no { flex: none; min-width: 2.15rem; font-family: var(--font-mono); font-size: 0.62rem; line-height: 1.8; letter-spacing: 0.035em; color: var(--accent); }
+.info__link-name { font-family: var(--font-serif); font-size: 1rem; font-weight: 600; line-height: 1.5; letter-spacing: 0.08em; transition: color 0.2s; }
+.info__link-en { margin-left: auto; font-family: var(--font-mono); font-size: 0.55rem; line-height: 1.8; letter-spacing: 0.09em; color: var(--ink-3); }
+.info__link-arrow { flex: none; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1; color: var(--ink-3); transition: color 0.2s, transform 0.2s var(--ease); }
+.info__link:hover { background: var(--accent-wash); }
+.info__link:hover .info__link-name, .info__link:hover .info__link-arrow { color: var(--accent); }
+.info__link:hover .info__link-arrow { transform: translate(2px, -2px); }
+.info__link[aria-current] .info__link-arrow { color: var(--accent); }
+.info__link[aria-current] .info__link-name { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
+.info__clock { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.5rem; width: 100%; margin-top: 1rem; font-family: var(--font-mono); font-size: 0.61rem; line-height: 1.8; letter-spacing: 0.04em; color: var(--ink-3); }
+.info__dot { align-self: center; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.info__clock time { color: var(--ink); font-size: 0.83rem; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.info__clock-zone { margin-left: auto; }
+.chart--compact { width: 100%; max-width: 100%; margin: auto 0 0; padding-top: 1.25rem; justify-self: stretch; align-self: stretch; }
+.chart--compact .chart__svg { width: 100%; }
+.chart--compact .chart__rotor { transform-origin: 200px 176px; }
+.chart--compact .chart__star-label { font-size: 20px; letter-spacing: 0.03em; }
+.chart--compact .chart__coord { font-size: 15px; }
+.chart--compact .chart__cap { margin-top: 0.55rem; padding-top: 0.55rem; font-size: 0.59rem; line-height: 1.75; letter-spacing: 0.045em; }
+.info__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 1rem; width: 100%; margin-top: 0.95rem; padding-top: 0.75rem; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.58rem; line-height: 1.8; letter-spacing: 0.035em; color: var(--ink-3); }
+.info__foot a { color: var(--ink-2); text-decoration-color: var(--line-strong); }
+.info__foot a:hover { color: var(--accent); }
+
+/* ---------- 03. Shared stage header ---------- */
+.stage--notes, .stage--download { padding: clamp(1.5rem, 2.5vw, 2.4rem) clamp(1.15rem, 2.25vw, 2.1rem) 2rem; }
+.stage-head { margin-bottom: clamp(1.35rem, 2.6vw, 2rem); }
+.stage-head__kicker { display: flex; align-items: center; gap: 0.65rem; font-family: var(--font-mono); font-size: 0.62rem; line-height: 1.9; letter-spacing: 0.13em; color: var(--ink-3); }
+.stage-head__no { color: var(--accent); }
+.stage-head__rule { width: 2.2rem; height: 1px; background: var(--line-strong); }
+.stage-head__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: 0.85rem; }
+.stage-head h2 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(2.4rem, 5vw, 3.55rem); line-height: 1.16; letter-spacing: 0.06em; color: var(--ink); }
+.stage-head__count { display: flex; align-items: flex-end; gap: 0.4rem; flex: none; padding-bottom: 0.3rem; font-family: var(--font-mono); font-size: 0.55rem; line-height: 1.5; letter-spacing: 0.06em; color: var(--ink-3); }
+.stage-head__count strong { font-family: var(--font-display); font-weight: 500; font-size: 2.55rem; line-height: 0.8; letter-spacing: 0.01em; color: var(--accent); }
+.stage-head__lede { max-width: 34em; margin-top: 0.95rem; color: var(--ink-2); font-size: 0.92rem; line-height: 1.95; }
+.stage-foot { margin-top: 1.15rem; color: var(--ink-3); font-size: 0.72rem; line-height: 1.85; }
+
+/* ---------- 04. Night notes: log cards and their original covers ---------- */
+.log-cards { display: grid; gap: 1rem; }
+.log-card { min-width: 0; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); transition: border-color 0.22s, background-color 0.22s; }
+.log-card:hover { border-color: var(--line-strong); background: var(--surface-2); }
+.log-card__link { display: grid; grid-template-columns: clamp(5.2rem, 7vw, 7.5rem) minmax(0, 1fr); gap: clamp(0.8rem, 1.6vw, 1.2rem); align-items: stretch; padding: 0.82rem; color: var(--ink); text-decoration: none; }
+.log-card__link:focus-visible { outline-offset: 3px; }
+.log-card__cover { display: block; align-self: start; width: 100%; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--line); border-radius: 1px; background: var(--surface-2); }
+.log-card__body { display: flex; flex-direction: column; min-width: 0; }
+.log-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.65rem; font-family: var(--font-mono); font-size: 0.6rem; line-height: 1.7; letter-spacing: 0.055em; color: var(--ink-3); }
+.log-card__no { color: var(--accent); }
+.log-card__sample { padding: 0 0.3rem; border: 1px solid currentColor; border-radius: 2px; color: var(--accent); font-size: 0.55rem; line-height: 1.65; }
+.log-card__title { margin-top: 0.45rem; font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.18rem, 1.6vw, 1.48rem); line-height: 1.46; letter-spacing: 0.025em; color: var(--ink); transition: color 0.2s; text-wrap: pretty; }
+.log-card__link:hover .log-card__title { color: var(--accent); }
+.log-card__excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 0.45rem; color: var(--ink-2); font-size: 0.86rem; line-height: 1.85; }
+.log-card__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.15rem 0.75rem; margin-top: auto; padding-top: 0.75rem; font-family: var(--font-mono); font-size: 0.58rem; line-height: 1.8; letter-spacing: 0.025em; color: var(--ink-3); }
+.log-card__more { color: var(--accent); font-weight: 500; white-space: nowrap; }
+.log-card__link:hover .log-card__more { text-decoration: underline; text-underline-offset: 0.22em; }
+.stage-outro { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 1.5rem; margin-top: clamp(2rem, 4.5vw, 3.2rem); padding-top: 1.15rem; border-top: 1px solid var(--line-strong); }
+.stage-outro__quote { font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.2rem, 1.8vw, 1.55rem); line-height: 1.72; letter-spacing: 0.04em; color: var(--ink-2); }
+.stage-outro a { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--font-mono); font-size: 0.64rem; line-height: 1.8; letter-spacing: 0.035em; color: var(--accent); }
+
+/* Original note-cover illustrations (inline SVG, 240 × 240). */
+.note-cover { display: block; width: 100%; height: 100%; }
+.note-cover__field { fill: var(--surface-2); }
+.note-cover__grid { fill: none; stroke: var(--line); stroke-width: 1; }
+.note-cover__mono { fill: var(--ink-3); font-family: var(--font-mono); font-size: 6.5px; letter-spacing: 0.06em; }
+.note-cover__ring { fill: none; stroke: var(--line-strong); stroke-width: 0.9; }
+.note-cover__ring--dashed { stroke: var(--line); stroke-dasharray: 1 4; }
+.note-cover__star { fill: var(--accent); }
+.note-cover__line { fill: none; stroke: var(--ink-3); stroke-width: 1.25; opacity: 0.55; }
+.note-cover__panel { fill: var(--surface); stroke: var(--line-strong); stroke-width: 0.8; }
+.note-cover__accent-line { fill: none; stroke: var(--accent); stroke-width: 1.6; opacity: 0.8; }
+.note-cover__chip { fill: var(--accent); }
+.note-cover__dot { fill: var(--accent); }
+.note-cover__sheet { fill: var(--surface); stroke: var(--line-strong); stroke-width: 0.8; }
+.note-cover__sheet-title { fill: var(--ink); font-family: var(--font-serif); font-weight: 600; font-size: 11px; letter-spacing: 0.04em; }
+.note-cover__sheet-meta { fill: var(--ink-3); font-family: var(--font-mono); font-size: 5px; letter-spacing: 0.1em; }
+.note-cover__tile { fill: var(--surface-2); stroke: var(--line); stroke-width: 0.6; }
+.note-cover__tile-accent { fill: none; stroke: var(--accent); stroke-width: 1.3; }
+.note-cover__tile-line { fill: none; stroke: var(--ink-3); stroke-width: 0.9; opacity: 0.7; }
+.note-cover__tile-dot { fill: var(--gold); }
+
+/* ---------- 05. Right desk: the field kit and its download buttons ---------- */
+.kit-card { position: relative; padding: clamp(1rem, 1.9vw, 1.5rem); border: 1px solid var(--line); border-radius: 2px; background: var(--surface); }
+.kit-card__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.75rem; font-family: var(--font-mono); font-size: 0.6rem; line-height: 1.8; letter-spacing: 0.09em; color: var(--ink-3); }
+.kit-card__ver { color: var(--accent); }
+.kit-card__title { margin-top: 0.8rem; font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.9rem, 2.65vw, 2.45rem); line-height: 1.3; letter-spacing: 0.045em; color: var(--ink); }
+.kit-card__sub { margin-top: 0.3rem; font-size: 0.89rem; line-height: 1.8; color: var(--ink-2); }
+.kit-card__sub span { color: var(--ink-3); font-family: var(--font-mono); font-size: 0.78em; letter-spacing: 0.015em; }
+.kit-plate { margin-top: 0.95rem; }
+.kit-plate .kp-svg { display: block; width: 100%; height: auto; }
+.kit-plate figcaption { margin-top: 0.5rem; color: var(--ink-3); font-size: 0.66rem; line-height: 1.75; }
+.kp-field { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 1; }
+.kp-rule { fill: none; stroke: var(--line-strong); stroke-width: 0.8; }
+.kp-mono { fill: var(--ink-3); font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.07em; }
+.kp-mono--dim { fill: var(--ink-3); }
+.kp-title { fill: var(--ink); font-family: var(--font-serif); font-size: 44px; font-weight: 600; letter-spacing: 0.08em; }
+.kp-small { fill: var(--ink-2); font-family: var(--font-sans); font-size: 8px; }
+.kp-chips rect { fill: var(--accent); }
+.kp-chip-text { fill: var(--accent-ink); font-family: var(--font-mono); font-size: 6px; font-weight: 500; }
+.kp-card__bg { fill: var(--surface); stroke: var(--line); stroke-width: 0.7; }
+.kp-card__bar { fill: none; stroke: var(--accent); stroke-width: 1.8; }
+.kp-card__line { fill: none; stroke: var(--ink-3); stroke-width: 1.1; opacity: 0.75; }
+.kp-card__dot { fill: var(--gold); }
+.kit-card__summary { margin-top: 0.9rem; color: var(--ink-2); font-size: 0.9rem; line-height: 1.9; }
+.kit-card__flags { display: flex; flex-wrap: wrap; gap: 0.4rem 0.45rem; margin-top: 0.8rem; }
+.kit-card__flags li { padding: 0.15rem 0.45rem; border: 1px solid var(--line-strong); border-radius: 2px; color: var(--ink-2); font-family: var(--font-mono); font-size: 0.58rem; line-height: 1.7; letter-spacing: 0.03em; }
+.kit-card__actions { display: grid; gap: 0.55rem; margin-top: 1rem; }
+.dl-btn { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "platform size" "req size" "format size"; column-gap: 0.8rem; align-items: center; min-height: 3.6rem; padding: 0.68rem 0.82rem; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--surface-2); color: var(--ink); text-decoration: none; transition: border-color 0.2s, background-color 0.2s; }
+.dl-btn__platform { grid-area: platform; font-family: var(--font-serif); font-weight: 600; font-size: 1.04rem; line-height: 1.45; letter-spacing: 0.045em; }
+.dl-btn__req { grid-area: req; font-family: var(--font-mono); font-size: 0.58rem; line-height: 1.65; letter-spacing: 0.015em; color: var(--ink-3); }
+.dl-btn__format { grid-area: format; font-family: var(--font-mono); font-size: 0.55rem; line-height: 1.65; letter-spacing: 0.08em; color: var(--ink-3); }
+.dl-btn__size { grid-area: size; justify-self: end; display: flex; align-items: center; gap: 0.45rem; color: var(--accent); font-family: var(--font-mono); font-size: 0.65rem; line-height: 1.7; white-space: nowrap; }
+.dl-btn__arrow { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--ink); font-size: 0.9rem; line-height: 1; transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease); }
+.dl-btn:hover, .dl-btn:focus-visible { border-color: var(--accent); background: var(--accent-wash); }
+.dl-btn:hover .dl-btn__arrow, .dl-btn:focus-visible .dl-btn__arrow { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); transform: translateY(2px); }
+.kit-card__fine { margin-top: 0.7rem; color: var(--ink-3); font-size: 0.68rem; line-height: 1.75; }
+.kit-card__more { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; margin-top: 0.85rem; padding-top: 0.7rem; border-top: 1px solid var(--line); color: var(--accent); font-size: 0.79rem; line-height: 1.7; letter-spacing: 0.015em; text-decoration: none; }
+.kit-card__more:hover { text-decoration: underline; text-underline-offset: 0.24em; }
+
+/* ---------- 06. Download detail page ---------- */
+.entry--download .entry-title { font-size: clamp(3rem, 6.1vw, 6rem); }
+.kit-downloads--detail { margin-top: clamp(1.5rem, 3vw, 2.5rem); padding: clamp(1.1rem, 2.6vw, 2rem); border: 1px solid var(--line); border-radius: 2px; background: var(--surface); }
+.kit-downloads__label { font-family: var(--font-mono); font-size: 0.62rem; line-height: 1.8; letter-spacing: 0.1em; color: var(--ink-3); }
+.kit-downloads__label span { color: var(--accent); }
+.kit-downloads__head h2 { margin-top: 0.4rem; font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.55rem, 2.5vw, 2.15rem); line-height: 1.4; letter-spacing: 0.035em; color: var(--ink); }
+.kit-downloads__buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin-top: 1.1rem; }
+.kit-downloads__buttons .dl-btn { padding: 0.8rem 1rem; }
+.kit-downloads__fine { margin-top: 0.95rem; max-width: 60rem; color: var(--ink-2); font-size: 0.77rem; line-height: 1.85; }
+.sha-details { margin-top: 0.95rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.sha-details summary { min-height: 2rem; cursor: pointer; font-family: var(--font-mono); font-size: 0.68rem; line-height: 1.9; letter-spacing: 0.035em; color: var(--ink-2); }
+.sha-details summary span { margin-left: 0.55rem; color: var(--ink-3); font-family: var(--font-sans); font-size: 0.76rem; letter-spacing: 0.01em; }
+.sha-details__hint { margin-top: 0.65rem; max-width: 60rem; color: var(--ink-2); font-size: 0.78rem; line-height: 1.85; }
+.sha-details__list { display: grid; gap: 0.75rem; margin-top: 0.8rem; }
+.sha-details__list dt { color: var(--ink-3); font-family: var(--font-mono); font-size: 0.63rem; line-height: 1.8; letter-spacing: 0.03em; overflow-wrap: anywhere; }
+.sha-details__list dd { margin-top: 0.2rem; }
+.sha-details__list code { display: block; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 2px; background: var(--surface-2); color: var(--ink); font-family: var(--font-mono); font-size: 0.7rem; line-height: 1.85; letter-spacing: 0.01em; overflow-wrap: anywhere; word-break: break-all; }
+.entry--download .note-box { background: var(--surface-2); }
+.notfound__art .chart__rotor { transform-origin: 200px 200px; }
+
+/* ---------- 07. Narrow screens: the spread becomes three tabs ---------- */
+@media (max-width: 1040px) {
+  body.home-page { height: auto; overflow: visible; }
+  .home-page .atmosphere { position: fixed; }
+  .logbook { height: auto; }
+  .logbook__mobile { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 57px; padding: 0.5rem 1rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .logbook__mobile .brand { min-width: 0; }
+  .logbook__mobile .theme-toggle { display: none; width: 40px; height: 40px; }
+  html.js .logbook__mobile .theme-toggle { display: grid; }
+  .stage-tabs { display: none; }
+  html.js .stage-tabs { position: sticky; top: 57px; z-index: 29; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--bg); border-bottom: 1px solid var(--line-strong); }
+  .stage-tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.12rem; min-height: 50px; padding: 0.45rem 0.35rem; color: var(--ink-2); text-decoration: none; font-size: 0.86rem; line-height: 1.5; letter-spacing: 0.06em; }
+  .stage-tabs a + a { border-left: 1px solid var(--line); }
+  .stage-tabs a small { font-family: var(--font-mono); font-size: 0.52rem; line-height: 1.6; letter-spacing: 0.12em; color: var(--ink-3); }
+  .stage-tabs a[aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); background: var(--accent-wash); }
+  .stage-tabs a[aria-current] small { color: var(--accent); }
+  .logbook__grid { display: block; height: auto; max-width: none; border: 0; background: transparent; }
+  .logbook__grid > .stage { width: 100%; max-width: 56rem; height: auto; min-height: 0; margin-inline: auto; overflow: visible; border-left: 0; padding: clamp(1.25rem, 4.2vw, 2.6rem) clamp(1.05rem, 4.2vw, 2.4rem) clamp(2.4rem, 6vw, 4rem); background: var(--bg); background: color-mix(in srgb, var(--bg) 91%, transparent); }
+  .logbook__grid > .stage + .stage { border-left: 0; }
+  html.js .home-page [data-stage]:not(.is-active) { display: none; }
+  .stage--info { min-height: calc(100dvh - 107px); }
+  html:not(.js) .stage--info { min-height: 0; }
+  /* Anchor-positioned stages clear the sticky brand bar (57px) and tabs (51px).
+     The global scroll-padding is 24px, hence 57 + 51 - 24 = 84px extra margin. */
+  .home-page [data-stage] { scroll-margin-top: 84px; }
+  html.js .info__toolbar .theme-toggle { display: none; }
+  .info__seal { width: 4.6rem; height: 4.6rem; margin-bottom: 0.95rem; }
+  .info__seal .brand__mark { width: 2.45rem; height: 2.45rem; }
+  .info__name { font-size: clamp(2.7rem, 15vw, 4.4rem); line-height: 1.16; letter-spacing: 0.08em; }
+  .info__latin { font-size: clamp(2.15rem, 8vw, 3.1rem); }
+  .info__bio { max-width: 30em; font-size: 0.96rem; }
+  .info__now, .info__nav { max-width: 36rem; }
+  .chart--compact { max-width: 25rem; margin: 1.8rem auto 0; padding-top: 0; align-self: center; }
+  .chart--compact .chart__star-label { font-size: 22px; }
+  .chart--compact .chart__coord { font-size: 17px; letter-spacing: 0.03em; }
+  .chart--compact .chart__cap { font-size: 0.64rem; }
+  .info__foot { max-width: 36rem; font-size: 0.61rem; }
+  .stage--notes, .stage--download { padding-top: clamp(1.35rem, 4vw, 2.6rem); }
+  .log-card__link { grid-template-columns: clamp(5rem, 20vw, 7.2rem) minmax(0, 1fr); gap: clamp(0.75rem, 2vw, 1.1rem); padding: 0.85rem; }
+  .log-card__title { font-size: clamp(1.15rem, 2.3vw, 1.5rem); }
+  .log-card__excerpt { font-size: 0.9rem; }
+  .log-card__foot { font-size: 0.62rem; }
+}
+
+/* ---------- 08. Phones ---------- */
+@media (max-width: 720px) {
+  .kit-downloads__buttons { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .stage-head__lede { font-size: 0.88rem; }
+  .stage-head__count strong { font-size: 2.1rem; }
+  .log-card__link { grid-template-columns: 4.8rem minmax(0, 1fr); gap: 0.75rem; padding: 0.72rem; }
+  .log-card__title { font-size: 1.12rem; line-height: 1.5; }
+  .log-card__excerpt { font-size: 0.83rem; -webkit-line-clamp: 2; }
+  .log-card__foot { flex-direction: column; align-items: flex-start; gap: 0.25rem; padding-top: 0.6rem; font-size: 0.58rem; }
+  .kit-card__title { font-size: 1.85rem; }
+  .stage-outro { flex-direction: column; align-items: flex-start; }
+  .kit-downloads--detail { padding: 1rem 0.85rem; }
+  .sha-details summary span { display: block; margin-left: 0; }
+  .info__foot { display: block; }
+  .info__foot p + p { margin-top: 0.15rem; }
+}
+@media (max-width: 400px) {
+  .stage-head__kicker { font-size: 0.57rem; }
+  .info__bio { font-size: 0.92rem; }
+  .dl-btn { padding: 0.64rem 0.7rem; column-gap: 0.55rem; }
+  .dl-btn__platform { font-size: 0.98rem; }
+  .dl-btn__arrow { width: 1.8rem; height: 1.8rem; }
+  .kit-card { padding: 0.9rem; }
+  .log-card__link { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.65rem; padding: 0.65rem; }
+  .log-card__cover { align-self: start; }
+  .log-card__excerpt { font-size: 0.81rem; }
+  .stage { padding-left: 0.95rem; padding-right: 0.95rem; }
+}

@@ -3,15 +3,13 @@
   "files": [
     "404.html",
     "about/index.html",
+    "downloads/chunithm-b30/index.html",
     "feed.xml",
     "index.html",
-    "notes/a-poster-three-meters/index.html",
+    "notes/drawing-a-rating/index.html",
     "notes/why-this-site/index.html",
     "robots.txt",
     "site.webmanifest",
-    "sitemap.xml",
-    "work/shiguang/index.html",
-    "work/wanfeng/index.html",
-    "work/yixiaoshi/index.html"
+    "sitemap.xml"
   ]
 }

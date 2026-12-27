@@ -1,0 +1,63 @@
+{
+  "slug": "chunithm-b30",
+  "order": 1,
+  "number": "001",
+  "title": "中二节奏 B30",
+  "subtitle": "成绩图生成器",
+  "version": "v1.0.0",
+  "package": "chunithm-b30",
+  "flags": [
+    "B30 / B50 / NEXT",
+    "四套主题",
+    "本地生成"
+  ],
+  "home_summary": "把 BEST 30 与 NEW 20 排成一张 2080 像素宽的成绩图。支持 B30、B50 与下版本预测，四套配色；只读自己的成绩，本地生成。",
+  "deck": "一个把《中二节奏》成绩整理成分享图的非官方小工具。Windows 与 Android 都有；它不替你打歌，也不评价你的成绩，只把已经得到的数字排整齐。",
+  "downloads": [
+    {
+      "platform": "Windows",
+      "req": "Windows x64 · 免装 Python",
+      "size": "45.9 MiB",
+      "format": "ZIP · 解压即用",
+      "file": "chunithm-b30-win64.zip",
+      "sha256": "0d7432e3c381724374bcea4fe9a6964a40ea4520ab0b0769e318af0b0d3dfcfb"
+    },
+    {
+      "platform": "Android",
+      "req": "Android 7.0+ · arm64-v8a",
+      "size": "36.6 MiB",
+      "format": "APK · 1.0.0 · 自签名",
+      "file": "chunithm-b30-android.apk",
+      "sha256": "83733dc171c8ab1b33c8390319072abbc526b20cf1a0666d0a5b3540973a3d02"
+    }
+  ],
+  "facts": [
+    [
+      "输入",
+      "自己的 CHUNITHM 成绩"
+    ],
+    [
+      "输出",
+      "2080 像素宽的成绩长图"
+    ],
+    [
+      "模式",
+      "B30 / B50 / 下版本预测"
+    ],
+    [
+      "主题",
+      "azure / rose / violet / emerald"
+    ],
+    [
+      "版本",
+      "v1.0.0"
+    ],
+    [
+      "性质",
+      "第三方非官方工具"
+    ]
+  ],
+  "og_image": "assets/og/download-chunithm-b30.jpg",
+  "seo_title": "中二节奏 B30 · 成绩图生成器 — 下载 | 长夜临空",
+  "seo_description": "下载中二节奏 B30 成绩图生成器：Windows x64 免安装 ZIP 与 Android 7.0+ arm64-v8a APK。把 CHUNITHM 的 BEST 30、NEW 20 排成一张 2080 像素宽的成绩图，支持 B30、B50、下版本预测与四套主题。"
+}
