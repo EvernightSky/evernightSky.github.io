@@ -11,6 +11,8 @@
 | axe-core 4.10.2 | 8 个页面视图 × 2 个视口 × 2 个主题 = 32 个上下文 | **0 violations**；0 个页面脚本错误 |
 | 实际像素对比度 | 6 个页面 × 2 个视口 × 2 个主题 = 24 个上下文，状态滚动遍历 | **2,684 个可见文本运行 / 0 个低于 4.5**；unparsed 0 |
 | Lighthouse 13.9.1 | 5 个页面 × 手机 / 桌面 = 10 次运行，failures 0 | 无障碍、最佳实践、SEO 全部 **100**；性能手机 **99** / 桌面 **100** |
+| 正式地址 HTTP | GitHub Pages；56 个公开文件逐一校验 | **56 / 56** 返回 200 且 SHA-256 与最终本地文件一致；未知路径返回 404 与自定义 404 页 |
+| 正式地址浏览器复测 | 同一套断言指向 https://evernightsky.github.io，另做定向 smoke | 全套 **491 条功能断言通过**；汇总失败请求断言 1 失败是连续重载的连接中断；随后全新上下文的定向 smoke **25 / 25**，0 连接失败，详见 §5 |
 
 环境：Windows、Python 3.13、Playwright 驱动的 Microsoft Edge（Chromium）、本地静态 HTTP 服务。Lighthouse 使用同一台机器的 headless Edge，未把开发依赖加进站点。以下分数是这一轮最终报告的一个实测快照；Lighthouse 性能会随机器负载有小幅波动。
 
@@ -59,7 +61,18 @@
 
 要求是无障碍、SEO 至少 90、性能至少 85，本轮 10 次全部超过门槛。手机实测 LCP 约 1.5–1.7 s、CLS 0–0.001、TBT 0–80 ms。Lighthouse 仍有未满分的诊断机会（例如未压缩 CSS/JS、未使用 CSS、缓存寿命与渲染阻塞提示）；类别分数未把它们算成失败，本轮没有为此引入压缩或构建依赖。Lighthouse 是对本地 HTTP 服务的结果，不等于对正式域名的 10 次复测。
 
-## 5. 边界与没有做的事
+## 5. 正式地址复核（2027-01-01）
+
+- **发布**：仓库 `EvernightSky/evernightSky.github.io` 的 `main` 分支，首轮上线提交 `d40b5681ef53a79d3777e8347d6b76f2f04869901def891c6289c1197a3f3d0a`。GitHub Pages 报告 `status: built`，构建用时 33,532 ms；补入本节后的文档提交只更新说明文件。
+- **逐文件 HTTP**：对 56 个公开文件对应的正式 URL（含五张页面、手记数据与正文、图片、字体、脚本、RSS、sitemap 与文档）发起 GET；**56 / 56** 返回 HTTP 200，响应字节的 SHA-256 全部等于最终本地发布文件，坏项 0。未知路径 `/definitely-not-an-evernight-page-20270101b/` 返回 **HTTP 404**，响应体逐字节等于本地 `404.html`（SHA-256 `d3e94f9318d226ebfb181834edf751c0fa2e919638267bf67c15614a030fbdca`）。线上首页也确认 3 个星图提示、完整两个 SHA-256、`rel="me"`，且没有旧的替换前标记。
+- **浏览器复测**：把本地验收套件的 `BASE` 指向 `https://evernightsky.github.io`，保留同样的视口、主题、键盘、无脚本与减少动效断言。**491 条功能断言全部通过、0 个 `console.error`、0 个 `pageerror`**。连续快速重载期间 GitHub Pages 几次断开连接，测试用有上限的重试后完成（如 `ERR_CONNECTION_CLOSED`）；最终唯一失败项是汇总的「零失败请求」断言，记录 2 条 `requestfailed: … net::ERR_CONNECTION_CLOSED`。它是传输层中断并已重试成功，不是脚本/渲染错误；因此这里把公网套件如实记为 **491 / 492**，没有把本地复跑的 492 / 0 冒充正式地址同一份结果。逐文件 HTTP 校验、响应内容和所有功能断言均未出现站点内容错误。
+- **GitHub 入口**：匿名请求账号资料与仓库 Issues 列表均到 GitHub 且返回 200；`issues/new` 最终到 GitHub 登录页（`return_to` 指向新 Issue），与「需要 GitHub 账号」的文案一致。本站只在外部链接中引用这两个地址，不在站内收集或提交任何消息。
+
+- **补充定向 smoke**：间隔后以每个页面各自全新的 browser context 重测桌面 `/#work`、关于页、手机 `/#download` 与手机手记页。**25 / 25 通过，重试 0 次，连接失败 0 次，没有 `console.error`、`pageerror` 或 `requestfailed`**。同时覆盖星图焦点回车去往手记、后退回 work、手机标题焦点与 `aria-level=1`、无横向溢出与破图。该结果用于把连续快速重载时的传输中断与页面本身区别开，不改写上面的 491 / 492 如实计数。
+
+本次正式地址复测只验证发布内容、响应与功能，不把本地 Lighthouse 性能表写成线上实测；浏览器验收也仍限于 Windows Chromium/Edge。
+
+## 6. 边界与没有做的事
 
 - 真实浏览器和键盘检查限于 Windows 上的 Chromium/Edge；没有在 Safari、Firefox、iOS、Android 真机或读屏器上逐项验收。
 - Lighthouse 在本地服务上跑；GitHub Pages 正式地址只做部署后的 HTTP、响应体、哈希与浏览器 smoke，不把本地性能分数冒充正式域名实测。GitHub Pages 的缓存与压缩由平台管理。
