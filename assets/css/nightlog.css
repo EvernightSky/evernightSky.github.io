@@ -118,7 +118,6 @@ html:not(.js) .logbook { height: auto; }
 .log-card__body { display: flex; flex-direction: column; min-width: 0; }
 .log-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.65rem; font-family: var(--font-mono); font-size: 0.6rem; line-height: 1.7; letter-spacing: 0.055em; color: var(--ink-3); }
 .log-card__no { color: var(--accent); }
-.log-card__sample { padding: 0 0.3rem; border: 1px solid currentColor; border-radius: 2px; color: var(--accent); font-size: 0.55rem; line-height: 1.65; }
 .log-card__title { margin-top: 0.45rem; font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.18rem, 1.6vw, 1.48rem); line-height: 1.46; letter-spacing: 0.025em; color: var(--ink); transition: color 0.2s; text-wrap: pretty; }
 .log-card__link:hover .log-card__title { color: var(--accent); }
 .log-card__excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 0.45rem; color: var(--ink-2); font-size: 0.86rem; line-height: 1.85; }
@@ -281,4 +280,52 @@ html:not(.js) .logbook { height: auto; }
   .log-card__cover { align-self: start; }
   .log-card__excerpt { font-size: 0.81rem; }
   .stage { padding-left: 0.95rem; padding-right: 0.95rem; }
+}
+
+
+/* ---------- 09. Revision 2027-01-01: identities, plans and checksums ---------- */
+.stage-alias { display: block; height: 0; }
+.info__identity { width: 100%; margin-top: 0.95rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
+.info__social { display: flex; align-items: center; gap: 0.55rem; width: 100%; min-height: 2.75rem; padding: 0.35rem 0.15rem; color: var(--ink); font-family: var(--font-mono); font-size: 0.66rem; line-height: 1.7; letter-spacing: 0.035em; text-decoration: none; transition: color 0.2s, background-color 0.2s; }
+.info__social:hover, .info__social:focus-visible { color: var(--accent); background: var(--accent-wash); }
+.info__social .github-mark { flex: none; width: 1.15rem; height: 1.15rem; }
+.info__social > span:last-child { margin-left: auto; color: var(--ink-3); }
+.chart--compact .chart__cap { align-items: flex-start; gap: 0.2rem 0.7rem; }
+.chart--compact .chart__cap-label { flex: 1 1 100%; min-height: 1.75em; }
+
+.writing-plan { margin-top: clamp(1.9rem, 3.4vw, 2.8rem); padding-top: 1rem; border-top: 1px solid var(--line-strong); }
+.writing-plan__label { font-family: var(--font-mono); font-size: 0.6rem; line-height: 1.8; letter-spacing: 0.1em; color: var(--ink-3); }
+.writing-plan__label span { color: var(--accent); }
+.writing-plan h3 { margin-top: 0.35rem; font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.1rem, 1.65vw, 1.32rem); line-height: 1.5; letter-spacing: 0.04em; color: var(--ink); }
+.writing-plan ol { margin-top: 0.7rem; border-top: 1px solid var(--line); }
+.writing-plan li { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr) auto; align-items: start; gap: 0.45rem; padding: 0.62rem 0; border-bottom: 1px solid var(--line); }
+.writing-plan__no { padding-top: 0.25em; font-family: var(--font-mono); font-size: 0.58rem; line-height: 1.8; letter-spacing: 0.04em; color: var(--accent); }
+.writing-plan__topic { color: var(--ink-2); font-size: 0.8rem; line-height: 1.78; }
+.writing-plan__status { margin-top: 0.13rem; padding: 0 0.32rem; border: 1px solid var(--line-strong); border-radius: 2px; color: var(--ink-2); font-family: var(--font-mono); font-size: 0.55rem; line-height: 1.75; letter-spacing: 0.06em; white-space: nowrap; }
+
+.kit-card__download { min-width: 0; }
+.kit-card__hash { display: flex; flex-wrap: wrap; gap: 0.05rem 0.5rem; margin-top: 0.35rem; padding: 0 0.15rem; color: var(--ink-2); font-family: var(--font-mono); font-size: clamp(0.58rem, 0.72vw, 0.64rem); line-height: 1.7; letter-spacing: 0.01em; }
+.kit-card__hash span { flex: none; color: var(--accent); font-size: 0.92em; letter-spacing: 0.06em; }
+.kit-card__hash code { flex: 1 1 20rem; min-width: 0; padding: 0; background: none; color: var(--ink-2); font: inherit; letter-spacing: 0; overflow-wrap: anywhere; word-break: break-all; }
+.kit-card__alert, .kit-downloads__alert { margin-top: 0.85rem; padding: 0.6rem 0.75rem; border-left: 2px solid var(--accent); background: var(--accent-wash); color: var(--ink-2); font-size: 0.73rem; line-height: 1.85; }
+.kit-downloads__alert { margin-top: 1rem; max-width: 60rem; }
+.kit-card__alert strong, .kit-downloads__alert strong { color: var(--accent); font-weight: 600; }
+
+.contact-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--font-serif); font-weight: 600; font-size: 1.06rem; line-height: 1.6; letter-spacing: 0.02em; }
+.about-card__me, .site-footer__me { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; margin-top: 0.65rem; padding-bottom: 0.1rem; color: var(--ink); font-family: var(--font-mono); font-size: 0.7rem; line-height: 1.7; letter-spacing: 0.01em; text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+.about-card__me { margin-top: 0.7rem; }
+.about-card__me:hover, .site-footer__me:hover { color: var(--accent); border-color: currentColor; }
+.about-card__me .github-mark, .site-footer__me .github-mark { flex: none; width: 1.12rem; height: 1.12rem; }
+
+@media (max-width: 520px) {
+  .writing-plan li { grid-template-columns: 1.45rem minmax(0, 1fr) auto; gap: 0.35rem; }
+  .writing-plan__topic { font-size: 0.78rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart__rotor { animation: none !important; }
+}
+
+/* Cover microtype is decorative; at phone scale this 5px sheet label is only ~1px high. */
+@media (max-width: 520px) {
+  .note-cover__sheet-meta { display: none; }
 }

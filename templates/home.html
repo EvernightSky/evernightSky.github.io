@@ -1,6 +1,6 @@
 <main id="main" class="logbook" tabindex="-1">
   <div class="logbook__mobile">
-    <a class="brand" href="{{base}}/" aria-label="长夜临空 — 回到首页">{{brand_mark}}<span class="brand__name">{{name}}</span><span class="brand__latin" lang="en">EVERNIGHTSKY</span></a>
+    <a class="brand" href="{{base}}/" aria-label="长夜临空 EVERNIGHTSKY — 回到首页">{{brand_mark}}<span class="brand__name">{{name}}</span><span class="brand__latin" lang="en">EVERNIGHTSKY</span></a>
     {{theme_toggle}}
   </div>
   <nav class="stage-tabs" aria-label="首页分区">
@@ -16,21 +16,25 @@
       <p class="info__bio">上海 · 高二在读。这里放着做完的小工具，也放着还没想明白的问题。</p>
       <div class="info__now">
         <p class="info__label">NOW / 最近</p>
-        <p>整理 CHUNITHM B30，把它做成了一个能生成成绩图的小工具。<a href="{{base}}/#download">去观测档案 <span aria-hidden="true">↗</span></a></p>
+        <p>整理 CHUNITHM B30，把它做成了一个能生成成绩图的小工具。<a href="{{base}}/#work">去观测档案 <span aria-hidden="true">↗</span></a></p>
       </div>
       <nav class="info__nav" aria-label="页面索引">
         <p class="info__label">INDEX / 翻到</p>
         <ul class="info__index">
           <li><a class="info__link" href="#notes" data-stage-link="notes"><span class="info__link-no">01</span><span class="info__link-name">夜航手记</span><span class="info__link-en" lang="en">NIGHT NOTES</span><span class="info__link-arrow" aria-hidden="true">↗</span></a></li>
-          <li><a class="info__link" href="#download" data-stage-link="download"><span class="info__link-no">02</span><span class="info__link-name">观测档案</span><span class="info__link-en" lang="en">DOWNLOADS</span><span class="info__link-arrow" aria-hidden="true">↗</span></a></li>
-          <li><a class="info__link" href="{{base}}/about/"><span class="info__link-no">03</span><span class="info__link-name">关于我</span><span class="info__link-en" lang="en">ABOUT</span><span class="info__link-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="info__link" href="#work" data-stage-link="work"><span class="info__link-no">02</span><span class="info__link-name">观测档案</span><span class="info__link-en" lang="en">DOWNLOADS</span><span class="info__link-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a class="info__link" href="{{base}}/about/"><span class="info__link-no">03</span><span class="info__link-name">本站说明</span><span class="info__link-en" lang="en">ABOUT</span><span class="info__link-arrow" aria-hidden="true">↗</span></a></li>
           <li><a class="info__link info__link--rss" href="{{base}}/feed.xml"><span class="info__link-no">RSS</span><span class="info__link-name">订阅手记</span><span class="info__link-en" lang="en">FEED</span><span class="info__link-arrow" aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
+      <div class="info__identity">
+        <p class="info__label">ELSEWHERE / 在外</p>
+        <a class="info__social" href="{{github_url}}" target="_blank" rel="me noopener noreferrer" aria-label="GitHub：@EvernightSky（在新窗口打开）">{{github_icon}}<span>GitHub {{github_handle}}</span><span aria-hidden="true">↗</span></a>
+      </div>
       <p class="info__clock"><span class="info__dot" aria-hidden="true"></span><span>上海 · 此刻</span> <time data-sh-clock datetime="">--:--</time> <span class="info__clock-zone">CST / UTC+8</span></p>
 {{chart}}
       <footer class="info__foot">
-        <p>© {{year}} {{name}} · <a href="{{base}}/about/#colophon">制作说明</a></p>
+        <p>© <span data-current-year>{{year}}</span> {{name}} · <a href="{{base}}/about/#colophon">制作说明</a></p>
         <p>纯静态 · 无跟踪</p>
       </footer>
     </section>
@@ -47,17 +51,27 @@
       <div class="log-cards">
 {{note_cards}}
       </div>
+      <div class="writing-plan" role="group" aria-labelledby="writing-plan-title">
+        <p class="writing-plan__label"><span>ON THE DESK</span> / WRITING PLAN</p>
+        <h3 id="writing-plan-title">接下来想写的题目</h3>
+        <ol>
+          <li><span class="writing-plan__no">01</span><span class="writing-plan__topic">用子集字体省下加载：这个站怎样只带需要的字</span><span class="writing-plan__status">计划中</span></li>
+          <li><span class="writing-plan__no">02</span><span class="writing-plan__topic">成绩图为什么不用截图：一张原创 SVG 示意</span><span class="writing-plan__status">计划中</span></li>
+          <li><span class="writing-plan__no">03</span><span class="writing-plan__topic">关闭 JavaScript 之后：三栏首页还剩下什么</span><span class="writing-plan__status">计划中</span></li>
+        </ol>
+      </div>
       <div class="stage-outro">
         <p class="stage-outro__quote">先把过程写下来，<br>答案可以晚一点到。</p>
         <a href="{{base}}/feed.xml">RSS 订阅全部夜航手记 <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
-    <section class="stage stage--download" id="download" data-stage="download" aria-labelledby="download-title" tabindex="-1">
+    <section class="stage stage--download" id="work" data-stage="work" aria-labelledby="work-title" tabindex="-1">
+      <span id="download" class="stage-alias" aria-hidden="true"></span>
       <header class="stage-head">
         <p class="stage-head__kicker"><span class="stage-head__no">02</span><span class="stage-head__rule" aria-hidden="true"></span><span lang="en">DOWNLOADS</span></p>
         <div class="stage-head__row">
-          <h2 id="download-title">观测档案</h2>
+          <h2 id="work-title">观测档案</h2>
         </div>
         <p class="stage-head__lede">放一些真的能带走的小工具。每一个都会写清楚它是什么、从哪里来、怎么用。</p>
       </header>

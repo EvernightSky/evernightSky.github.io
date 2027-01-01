@@ -53,8 +53,6 @@ html.og-html body.og-body { width:1200px; height:630px; min-height:0; margin:0; 
 .og-brand__latin { font-family:var(--font-mono); font-size:12px; letter-spacing:.16em; color:var(--ink-3); padding-top:2px; }
 .og-top__right { display:flex; align-items:center; gap:16px; }
 .og-top__label { letter-spacing:.14em; text-transform:uppercase; }
-.og-sample { font-family:var(--font-mono); font-size:13px; line-height:1; letter-spacing:.14em;
-  padding:6px 12px 5px; border:1px solid var(--line-strong); border-radius:999px; color:var(--accent); }
 .og-foot { position:absolute; left:64px; right:64px; bottom:34px; display:flex;
   justify-content:space-between; align-items:baseline; gap:20px; padding-top:15px;
   border-top:1px solid var(--line); font-family:var(--font-mono); font-size:14px; line-height:1.6;
@@ -79,7 +77,7 @@ html.og-html body.og-body { width:1200px; height:630px; min-height:0; margin:0; 
 .og-about__text { position:absolute; left:64px; top:112px; width:640px; }
 .og-about__title { margin-top:14px; font-family:var(--font-serif); font-weight:600; letter-spacing:.04em; color:var(--ink); }
 .og-about__title span { display:block; }
-.og-about__t1 { font-size:150px; line-height:1.04; white-space:nowrap; }
+.og-about__t1 { font-size:118px; line-height:1.04; white-space:nowrap; }
 .og-about__t2 { margin-top:4px; font-size:86px; line-height:1.26; white-space:nowrap; }
 .og-about__lead { margin-top:20px; font-size:27px; line-height:1.65; letter-spacing:.02em; color:var(--ink-2); }
 .og-about__compass { position:absolute; right:60px; top:112px; width:392px; }
@@ -167,11 +165,9 @@ def brand():
             '<span class="og-brand__latin">EVERNIGHTSKY</span></div>' % build.BRAND_MARK)
 
 
-def topbar(label, sample_label=None):
-    pill = ('<span class="og-sample">%s</span>' % html.escape(sample_label)) if sample_label else ""
-    return '<div class="og-top">%s<div class="og-top__right"><span class="og-top__label">%s</span>%s</div></div>' % (
-        brand(), html.escape(label), pill)
-
+def topbar(label):
+    return '<div class="og-top">%s<div class="og-top__right"><span class="og-top__label">%s</span></div></div>' % (
+        brand(), html.escape(label))
 
 def footer():
     return ('<div class="og-foot"><span>长夜临空 · EvernightSky</span>'
@@ -227,7 +223,7 @@ def compass_svg():
         ticks.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="var(--%s)" stroke-width="1" opacity="%s"/>'
                      % (x1, y1, x2, y2, "ink-2" if major else "ink-3", ".7" if major else ".42"))
     return (
-        '<svg viewBox="0 0 420 440" role="img" aria-label="关于我：一张罗盘星图">'
+        '<svg viewBox="0 0 420 440" role="img" aria-label="关于本站：一张罗盘星图">'
         '<circle cx="210" cy="210" r="191" fill="none" stroke="var(--line-strong)" stroke-width="1"/>'
         '<circle cx="210" cy="210" r="163" fill="none" stroke="var(--line)" stroke-dasharray="1 7"/>'
         '<circle cx="210" cy="210" r="124" fill="none" stroke="var(--line)"/>'
@@ -254,9 +250,9 @@ def about_html():
         + '<div class="og-about__text" data-fit>'
           '<p class="og-kicker"><span class="og-kicker__accent">ABOUT — 长夜临空</span>'
           '<span class="og-kicker__rule"></span><span>上海 · 高二在读</span></p>'
-          '<h1 class="og-about__title"><span class="og-about__t1">关于我</span>'
-          '<span class="og-about__t2">和这个站</span></h1>'
-          '<p class="og-about__lead">先说我是谁，<br>再说这个站为什么叫「夜航观测手记」。</p>'
+          '<h1 class="og-about__title"><span class="og-about__t1">关于这个站</span>'
+          '<span class="og-about__t2">不写自传</span></h1>'
+          '<p class="og-about__lead">这里说明它是什么、<br>现在放了什么、怎样联系。</p>'
           '</div>'
         + '<div class="og-about__compass" data-fit>%s</div>' % compass_svg()
         + footer() + '</div>'
@@ -273,7 +269,7 @@ def work_html(w):
         card_open(extra_class="og-work-card") + '<div class="og-bg"></div>'
         + star_spans(200 + w.get("order", 0), 55, (2, 14, 68, 92))
         + '<div class="og-frame"></div>'
-        + topbar(w.get("og_label", "FIELD LOG"), w.get("sample_label", "示例记录" if w.get("sample") else None))
+        + topbar(w.get("og_label", "FIELD LOG"))
         + '<div class="og-work__text" data-fit>'
         + '<p class="og-kicker"><span>' + kicker
         + '</span><span class="og-kicker__rule"></span><span>' + html.escape(w.get("status", "")) + '</span></p>'
@@ -296,7 +292,7 @@ def note_html(n, idx):
         card_open(extra_class="og-note-card") + '<div class="og-bg"></div>'
         + star_spans(300 + idx, 70, (2, 14, 70, 93))
         + '<div class="og-frame"></div>'
-        + topbar(n.get("og_label", "NIGHT NOTE"), n.get("sample_label", "示例手记" if n.get("sample") else None))
+        + topbar(n.get("og_label", "NIGHT NOTE"))
         + '<div class="og-note__text" data-fit>'
         + '<p class="og-kicker"><span class="og-kicker__accent">' + html.escape(n.get("category", "")) + '</span>'
         + '<span class="og-kicker__rule"></span><span>'
@@ -318,7 +314,7 @@ def download_html(d):
         card_open(extra_class="og-kit-card") + '<div class="og-bg"></div>'
         + star_spans(400 + d.get("order", 0), 66, (2, 14, 64, 93))
         + '<div class="og-frame"></div>'
-        + topbar("FIELD KIT — " + d.get("number", ""), "双平台下载")
+        + topbar("FIELD KIT — " + d.get("number", "") + " / 双平台下载")
         + '<div class="og-kit__text" data-fit>'
         + '<p class="og-kicker"><span class="og-kicker__accent">FIELD KIT — ' + html.escape(d.get("number", "")) + '</span>'
         + '<span class="og-kicker__rule"></span><span>' + html.escape(d.get("version", "")) + ' / 可下载</span></p>'

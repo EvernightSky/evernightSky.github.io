@@ -4,11 +4,14 @@
   "role": "上海 · 高二在读",
   "url": "https://evernightsky.github.io",
   "base": "",
-  "description": "长夜临空（EvernightSky）的个人主页：上海高二在读。写夜航手记，也做一点网页和小工具。",
-  "email": "hello@example.com",
-  "email_note": "示例邮箱 · 发布前请替换",
-  "updated": "2026-12-27",
-  "updated_display": "2026.12.27",
+  "description": "长夜临空（EvernightSky），上海高二在读。写网页设计与制作手记，也做可下载的小工具——CHUNITHM B30 成绩图生成器。",
+  "updated": "2027-01-01",
+  "updated_display": "2027.01.01",
   "location": "上海",
-  "coordinates": "31.23° N / 121.47° E"
+  "coordinates": "31.23° N / 121.47° E",
+  "github": "https://github.com/EvernightSky",
+  "github_handle": "@EvernightSky",
+  "contact_url": "https://github.com/EvernightSky/evernightSky.github.io/issues/new",
+  "contact_label": "去 GitHub 提 Issue",
+  "contact_note": "会打开 GitHub 的公开 Issue 表单，需要一个 GitHub 账号。"
 }

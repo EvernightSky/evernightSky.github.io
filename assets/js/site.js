@@ -6,6 +6,7 @@
  * 4. scroll reveals
  * 5. the optional focus timer (kept as an optional enhancement)
  * 6. the front page logbook stages on narrow screens
+ * 7. the copyright year and star-map hint text
  */
 (function () {
   'use strict';
@@ -83,7 +84,11 @@
       var text = formatter.format(now);
       var iso = now.toISOString();
       for (var i = 0; i < clocks.length; i++) {
-        if (clocks[i].textContent !== text) clocks[i].textContent = text;
+        if (clocks[i].textContent !== text) {
+          var clockNode = clocks[i].firstChild;
+          if (clockNode && clockNode.nodeType === 3) clockNode.nodeValue = text;
+          else clocks[i].textContent = text;
+        }
         clocks[i].setAttribute('datetime', iso);
       }
     }
@@ -146,16 +151,17 @@
         stars.push({ glint: true, x: rand() * width, y: rand() * height * 0.62, r: 2.2 + rand() * 2.6, phase: rand() * Math.PI * 2, accent: j === 1 });
       }
     }
-    function resize() {
-      var rect = canvas.getBoundingClientRect();
-      width = Math.max(1, Math.round(rect.width));
-      height = Math.max(1, Math.round(rect.height));
+    function resize(cssWidth, cssHeight) {
+      width = Math.max(1, Math.round(cssWidth));
+      height = Math.max(1, Math.round(cssHeight));
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      readPalette();
       paintStars();
       draw(0);
+      start();
     }
     function rgba(rgb, alpha) {
       return 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + alpha.toFixed(3) + ')';
@@ -194,20 +200,38 @@
       draw(now);
     }
     function start() {
-      if (motionQuery.matches) { draw(0); return; }
+      if (motionQuery.matches || !width) { if (width) draw(0); return; }
       if (!frameId) frameId = window.requestAnimationFrame(frame);
     }
     function stop() {
       if (frameId) window.cancelAnimationFrame(frameId);
       frameId = 0;
     }
-    readPalette();
-    resize();
-    start();
-    window.addEventListener('resize', function () {
-      window.clearTimeout(resizeId);
-      resizeId = window.setTimeout(resize, 160);
-    });
+    // Wait for layout instead of calling getBoundingClientRect() during boot.
+    // A synchronous measure here forces a second full-page layout just after
+    // the document loads, which delays interaction on phones.
+    var observedWidth = 0, observedHeight = 0;
+    function onResize(entries) {
+      var rect = entries && entries.length ? entries[entries.length - 1].contentRect : null;
+      if (!rect) return;
+      var w = Math.round(rect.width), h = Math.round(rect.height);
+      if (!w || !h || (w === observedWidth && h === observedHeight)) return;
+      observedWidth = w; observedHeight = h;
+      resize(w, h);
+    }
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(onResize).observe(canvas);
+    } else {
+      window.requestAnimationFrame(function () {
+        onResize([{ contentRect: canvas.getBoundingClientRect() }]);
+      });
+      window.addEventListener('resize', function () {
+        window.clearTimeout(resizeId);
+        resizeId = window.setTimeout(function () {
+          onResize([{ contentRect: canvas.getBoundingClientRect() }]);
+        }, 160);
+      });
+    }
     var onMotion = function () {
       stop();
       if (motionQuery.matches) draw(0); else start();
@@ -335,11 +359,30 @@
     for (var i = 0; i < stages.length; i++) stageMap[stages[i].getAttribute('data-stage')] = stages[i];
     var narrow = window.matchMedia('(max-width: 1040px)');
     var current = 'info';
+    var stageAliases = { download: 'work' };
+
+    // Older #download links keep working; anything unknown falls back to the observer.
+    function hashIdFrom(raw) {
+      var value = raw || '';
+      if (value.charAt(0) === '#') value = value.slice(1);
+      try { value = decodeURIComponent(value); } catch (err) { /* keep the raw value */ }
+      value = stageAliases[value] || value;
+      return stageMap[value] ? value : null;
+    }
 
     function apply(id) {
       current = id;
       for (var i = 0; i < stages.length; i++) {
         stages[i].classList.toggle('is-active', stages[i].getAttribute('data-stage') === id);
+        // On the narrow tab view the other stages are display:none, so the
+        // active section heading is the page's one visible level-one heading.
+        var stageHeadings = stages[i].querySelectorAll('h2, h3');
+        for (var k = 0; k < stageHeadings.length; k++) {
+          var stageHeading = stageHeadings[k];
+          if (narrow.matches && id !== 'info' && stages[i].getAttribute('data-stage') === id) {
+            stageHeading.setAttribute('aria-level', stageHeading.tagName === 'H2' ? '1' : '2');
+          } else stageHeading.removeAttribute('aria-level');
+        }
       }
       for (var j = 0; j < links.length; j++) {
         if (links[j].getAttribute('data-stage-link') === id) links[j].setAttribute('aria-current', 'location');
@@ -351,9 +394,16 @@
       if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
     }
     function showStage(id, push, focusHeading) {
+      id = stageAliases[id] || id;
       if (!stageMap[id]) return;
       apply(id);
       var stage = stageMap[id];
+      // A stage click is a real location change on both layouts: keep the
+      // address bar shareable even though the wide three-column view shows
+      // every stage. Do not add duplicate history entries for the same hash.
+      if (push && window.location.hash !== '#' + id) {
+        try { window.history.pushState(null, '', '#' + id); } catch (err) { window.location.hash = id; }
+      }
       if (!narrow.matches) {
         // On the three-desk layout every section is already visible. An index
         // link or chart star still brings that column back to its start and
@@ -364,21 +414,19 @@
         }
         return;
       }
-      if (push) {
-        try { window.history.pushState(null, '', '#' + id); } catch (err) { window.location.hash = id; }
-      }
       if (!focusHeading) return;
       focusStageHeading(stage);
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
-    function validHash() {
-      var id = window.location.hash.replace(/^#/, '');
-      return stageMap[id] ? id : null;
-    }
-    var initial = validHash() || 'info';
-    apply(initial);
-    if (narrow.matches && window.location.hash === '#' + initial) {
-      window.requestAnimationFrame(function () { stageMap[initial].scrollIntoView({ block: 'start' }); });
+
+    var initial = hashIdFrom(window.location.hash);
+    apply(initial || 'info');
+    if (initial && narrow.matches) {
+      window.requestAnimationFrame(function () {
+        if (!narrow.matches) return;
+        stageMap[initial].scrollIntoView({ block: 'start' });
+        focusStageHeading(stageMap[initial]);
+      });
     }
 
     document.addEventListener('click', function (event) {
@@ -386,21 +434,51 @@
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       var link = event.target && event.target.closest ? event.target.closest('a[href^="#"]') : null;
       if (!link) return;
-      var id = link.getAttribute('href').slice(1);
-      if (!stageMap[id]) return;
+      var id = hashIdFrom(link.getAttribute('href'));
+      if (!id) return;
       event.preventDefault();
-      showStage(id, narrow.matches, true);
+      showStage(id, true, true);
     });
-    window.addEventListener('hashchange', function () {
-      var id = validHash();
-      if (id) showStage(id, false, false);
-    });
-    window.addEventListener('popstate', function () {
-      showStage(validHash() || 'info', false, false);
-    });
+    function syncFromHash() {
+      // The skip link (#main) is an ordinary page anchor, not a stage.
+      if (window.location.hash === '#main') return;
+      showStage(hashIdFrom(window.location.hash) || 'info', false, false);
+    }
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
     var onBreakpoint = function () { apply(current); };
     if (narrow.addEventListener) narrow.addEventListener('change', onBreakpoint);
     else if (narrow.addListener) narrow.addListener(onBreakpoint);
+  }
+
+  /* Keep the copyright year current without making the static markup depend on JS. */
+  function initYear() {
+    var nodes = document.querySelectorAll('[data-current-year]');
+    var year = String(new Date().getFullYear());
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].textContent !== year) nodes[i].textContent = year;
+    }
+  }
+
+  /* Show what each star leads to while it is hovered or keyboard-focused. */
+  function initChartHints() {
+    var label = document.querySelector('.chart__cap-label');
+    if (!label) return;
+    var defaultHint = label.textContent;
+    var stars = document.querySelectorAll('.chart__star[data-chart-hint]');
+    var hovered = null, focused = null;
+    function sync() {
+      var star = focused || hovered;
+      label.textContent = star ? (star.getAttribute('data-chart-hint') || defaultHint) : defaultHint;
+    }
+    for (var i = 0; i < stars.length; i++) {
+      (function (star) {
+        star.addEventListener('pointerenter', function () { hovered = star; sync(); });
+        star.addEventListener('pointerleave', function () { if (hovered === star) hovered = null; sync(); });
+        star.addEventListener('focus', function () { focused = star; sync(); });
+        star.addEventListener('blur', function () { if (focused === star) focused = null; sync(); });
+      })(stars[i]);
+    }
   }
 
   safe(initTheme);
@@ -409,6 +487,8 @@
   safe(initReveal);
   safe(initTimer);
   safe(initStages);
+  safe(initYear);
+  safe(initChartHints);
 
   // Tells the inline load-fallback that the enhancement layer is alive.
   root.setAttribute('data-ready', 'true');

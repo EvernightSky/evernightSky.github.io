@@ -41,11 +41,11 @@
 <noscript><p class="noscript-note" role="note">JavaScript 已关闭：主题切换与首页的分区标签暂不可用。三个分区会依次展开，页面其余内容仍可阅读。</p></noscript>
 <div class="atmosphere" aria-hidden="true"><canvas class="atmosphere__stars"></canvas></div>
 <header class="site-header wrap">
-  <a class="brand" href="/" aria-label="长夜临空 — 回到首页"><svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width=".8"/><path fill="currentColor" d="M12 1.4C13 6.8 17.2 11 22.6 12 17.2 13 13 17.2 12 22.6 11 17.2 6.8 13 1.4 12 6.8 11 11 6.8 12 1.4Z"/></svg><span class="brand__name">长夜临空</span><span class="brand__latin" lang="en">EVERNIGHTSKY</span></a>
+  <a class="brand" href="/" aria-label="长夜临空 EVERNIGHTSKY — 回到首页"><svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width=".8"/><path fill="currentColor" d="M12 1.4C13 6.8 17.2 11 22.6 12 17.2 13 13 17.2 12 22.6 11 17.2 6.8 13 1.4 12 6.8 11 11 6.8 12 1.4Z"/></svg><span class="brand__name">长夜临空</span><span class="brand__latin" lang="en">EVERNIGHTSKY</span></a>
   <div class="site-header__right">
     <nav class="site-nav" aria-label="主导航">
       <a href="/#notes">夜航手记<span class="site-nav__en" lang="en" aria-hidden="true">NOTES</span></a>
-      <a href="/#download">观测档案<span class="site-nav__en" lang="en" aria-hidden="true">DOWNLOADS</span></a>
+      <a href="/#work">观测档案<span class="site-nav__en" lang="en" aria-hidden="true">DOWNLOADS</span></a>
       <a href="/about/">关于<span class="site-nav__en" lang="en" aria-hidden="true">ABOUT</span></a>
     </nav>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深浅色主题" title="切换深浅色主题"><svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.3A8.3 8.3 0 0 1 9.7 3.8 8.6 8.6 0 1 0 20.2 14.3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4 7 7M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
@@ -59,7 +59,7 @@
       <p class="notfound__lede">你要找的页面不在这里。可能链接写错了，也可能它还在做。</p>
       <div class="notfound__actions">
         <a class="btn btn--primary" href="/">回到首页</a>
-        <a class="linkline" href="/#download">看看观测档案<span aria-hidden="true">↘</span></a>
+        <a class="linkline" href="/#work">看看观测档案<span aria-hidden="true">↘</span></a>
       </div>
     </div>
     <div class="notfound__art" aria-hidden="true">
@@ -75,9 +75,11 @@
         <circle cx="164" cy="166" r="3.5" class="chart__star-core" opacity=".55"/>
         <circle cx="292" cy="178" r="3.5" class="chart__star-core" opacity=".55"/>
         <circle cx="238" cy="226" r="15" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="2 5"/>
+        <circle class="chart__label-plate" cx="238" cy="226" r="13"/>
         <text x="238" y="234" text-anchor="middle" class="chart__unknown">?</text>
         <path d="M312 72l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="currentColor" opacity=".35"/>
         <path d="M78 320l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor" opacity=".3"/>
+        <rect class="chart__coord-plate" x="240" y="15" width="140" height="34" rx="2"/>
         <text x="28" y="38" class="chart__coord">ERR / 404</text>
         <text x="372" y="38" text-anchor="end" class="chart__coord">NOT IN THE LOG</text>
         <text x="28" y="372" class="chart__coord">31.23° N</text>
@@ -97,16 +99,17 @@
       </div>
       <div>
         <p class="site-footer__label">INDEX / 目录</p>
-        <nav class="site-footer__nav" aria-label="页脚导航"><a href="/#notes">夜航手记</a><a href="/#download">观测档案</a><a href="/about/">关于我</a><a href="/feed.xml">RSS 订阅</a></nav>
+        <nav class="site-footer__nav" aria-label="页脚导航"><a href="/#notes">夜航手记</a><a href="/#work">观测档案</a><a href="/about/">本站说明</a><a href="/feed.xml">RSS 订阅</a></nav>
       </div>
       <div>
-        <p class="site-footer__label">CONTACT / 写信</p>
-        <a class="site-footer__mail" href="mailto:hello@example.com">hello@example.com</a>
-        <p class="site-footer__note">示例邮箱 · 发布前请替换</p>
+        <p class="site-footer__label">ELSEWHERE / 在外</p>
+        <a class="site-footer__mail" href="https://github.com/EvernightSky/evernightSky.github.io/issues/new" target="_blank" rel="noopener noreferrer">去 GitHub 提 Issue <span aria-hidden="true">↗</span></a>
+        <p class="site-footer__note">会打开 GitHub 的公开 Issue 表单，需要一个 GitHub 账号。</p>
+        <a class="site-footer__me" href="https://github.com/EvernightSky" target="_blank" rel="me noopener noreferrer"><svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="19" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 7.2v4.2M12 11.4 5 15.8M12 11.4l7 4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>GitHub @EvernightSky</span></a>
       </div>
     </div>
     <div class="site-footer__bottom">
-      <p>© 2026 长夜临空 · EvernightSky</p>
+      <p>© <span data-current-year>2027</span> 长夜临空 · EvernightSky</p>
       <p><span>纯静态手写页面，没有跟踪脚本。</span> <a href="#main">回到顶部 ↑</a></p>
     </div>
   </div>

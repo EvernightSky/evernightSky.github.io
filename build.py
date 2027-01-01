@@ -5,7 +5,7 @@ Usage:  python build.py            (also checks that static assets exist)
         python build.py --allow-missing-assets
 
 Sources of truth:
-  content/site.json                 name, email, domain, dates
+  content/site.json                 name, GitHub/contact, domain, dates
   content/downloads/<slug>/meta.json one downloadable kit (plus body.html)
   content/notes/<slug>/meta.json    one night note (plus body.html)
   templates/*.html                  page skeletons with {{tokens}}
@@ -51,8 +51,11 @@ if BASE and not BASE.startswith("/"):
     BASE = "/" + BASE
 BASE = BASE.rstrip("/")
 ORIGIN = SITE["url"].rstrip("/")
-EMAIL = SITE["email"]
-EMAIL_NOTE = SITE["email_note"]
+GITHUB_URL = SITE["github"]
+GITHUB_HANDLE = SITE["github_handle"]
+CONTACT_URL = SITE["contact_url"]
+CONTACT_LABEL = SITE["contact_label"]
+CONTACT_NOTE = SITE["contact_note"]
 UPDATED = SITE["updated"]
 UPDATED_DISPLAY = SITE["updated_display"]
 
@@ -139,6 +142,14 @@ BRAND_MARK = (
     '<path fill="currentColor" d="M12 1.4C13 6.8 17.2 11 22.6 12 17.2 13 13 17.2 12 22.6 11 17.2 6.8 13 1.4 12 6.8 11 11 6.8 12 1.4Z"/>'
     '</svg>'
 )
+GITHUB_ICON = (
+    '<svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    '<circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/>'
+    '<circle cx="5" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/>'
+    '<circle cx="19" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/>'
+    '<path d="M12 7.2v4.2M12 11.4 5 15.8M12 11.4l7 4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>'
+    '</svg>'
+)
 
 MOON_ICON = (
     '<svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
@@ -154,7 +165,7 @@ SUN_ICON = (
 
 NAV_ITEMS = (
     ("notes", "夜航手记", "NOTES", href("/#notes")),
-    ("downloads", "观测档案", "DOWNLOADS", href("/#download")),
+    ("downloads", "观测档案", "DOWNLOADS", href("/#work")),
     ("about", "关于", "ABOUT", href("/about/")),
 )
 
@@ -166,7 +177,7 @@ def theme_toggle():
 
 def stage_tabs():
     """The three-way tab bar shown only below the desktop breakpoint."""
-    items = [("info", "观测者", "INFO"), ("notes", "夜航手记", "NOTES"), ("download", "观测档案", "FILES")]
+    items = [("info", "观测者", "INFO"), ("notes", "夜航手记", "NOTES"), ("work", "观测档案", "FILES")]
     out = []
     for key, label, en in items:
         current = ' aria-current="location"' if key == "info" else ''
@@ -185,7 +196,7 @@ def header(active):
         )
     return (
         '<header class="site-header wrap">\n'
-        '  <a class="brand" href="%s/" aria-label="长夜临空 — 回到首页">%s'
+        '  <a class="brand" href="%s/" aria-label="长夜临空 EVERNIGHTSKY — 回到首页">%s'
         '<span class="brand__name">%s</span>'
         '<span class="brand__latin" lang="en">EVERNIGHTSKY</span></a>\n'
         '  <div class="site-header__right">\n'
@@ -198,7 +209,7 @@ def header(active):
 
 
 def footer():
-    year = UPDATED[:4]
+    year = str(dt.date.today().year)
     return (
         '<footer class="site-footer">\n  <div class="wrap">\n'
         '    <div class="site-footer__top">\n'
@@ -210,22 +221,24 @@ def footer():
         '      <div>\n'
         '        <p class="site-footer__label">INDEX / 目录</p>\n'
         '        <nav class="site-footer__nav" aria-label="页脚导航">'
-        '<a href="%s/#notes">夜航手记</a><a href="%s/#download">观测档案</a><a href="%s/about/">关于我</a>'
+        '<a href="%s/#notes">夜航手记</a><a href="%s/#work">观测档案</a><a href="%s/about/">本站说明</a>'
         '<a href="%s/feed.xml">RSS 订阅</a></nav>\n'
         '      </div>\n'
         '      <div>\n'
-        '        <p class="site-footer__label">CONTACT / 写信</p>\n'
-        '        <a class="site-footer__mail" href="mailto:%s">%s</a>\n'
+        '        <p class="site-footer__label">ELSEWHERE / 在外</p>\n'
+        '        <a class="site-footer__mail" href="%s" target="_blank" rel="noopener noreferrer">%s <span aria-hidden="true">↗</span></a>\n'
         '        <p class="site-footer__note">%s</p>\n'
+        '        <a class="site-footer__me" href="%s" target="_blank" rel="me noopener noreferrer">%s<span>GitHub %s</span></a>\n'
         '      </div>\n'
         '    </div>\n'
         '    <div class="site-footer__bottom">\n'
-        '      <p>© %s 长夜临空 · EvernightSky</p>\n'
+        '      <p>© <span data-current-year>%s</span> 长夜临空 · EvernightSky</p>\n'
         '      <p><span>纯静态手写页面，没有跟踪脚本。</span> <a href="#main">回到顶部 ↑</a></p>\n'
         '    </div>\n'
         '  </div>\n'
         '</footer>'
-        % (BASE, BASE, BASE, BASE, esc(EMAIL), esc(EMAIL), esc(EMAIL_NOTE), year)
+        % (BASE, BASE, BASE, BASE, CONTACT_URL, esc(CONTACT_LABEL), esc(CONTACT_NOTE),
+           GITHUB_URL, GITHUB_ICON, esc(GITHUB_HANDLE), year)
     )
 
 
@@ -378,23 +391,26 @@ def chart_svg(base):
     )
 
     items = [
-        ("notes", 87, 255, "01 手记", "#notes", "夜航手记：%d 篇设计手记" % len(NOTES)),
-        ("download", 300, 86, "02 档案", "#download", "观测档案：中二节奏 B30 成绩图生成器"),
-        ("about", 297, 267, "03 关于", base + "/about/", "关于长夜临空，和这个站"),
+        ("notes", 87, 255, "01 手记", "#notes", "夜航手记：%d 篇设计手记" % len(NOTES),
+         "01 手记 → 夜航手记，两篇设计手记"),
+        ("work", 300, 86, "02 档案", "#work", "观测档案：中二节奏 B30 成绩图生成器",
+         "02 档案 → 下载 CHUNITHM B30 成绩图生成器"),
+        ("about", 297, 267, "03 关于", base + "/about/", "关于长夜临空，和这个站",
+         "03 关于 → 名字、近况和联系"),
     ]
     # Small ink plates sit behind the labels so the rings and the constellation
     # line never cut through the words. Each rectangle covers the label at
     # both its 20px desktop size and its 22px narrow-screen size, with padding.
     label_plates = {
         "notes": ("40", "262.5", "94", "38"),
-        "download": ("252", "93.5", "96", "36.5"),
+        "work": ("252", "93.5", "96", "36.5"),
         "about": ("250", "275", "94", "35.5"),
     }
     links = []
-    for slug, x, y, label, url, aria in items:
+    for slug, x, y, label, url, aria, hint in items:
         px, py, pw, ph = label_plates[slug]
         links.append(
-            '<a class="chart__star" href="%s" aria-label="%s">'
+            '<a class="chart__star" href="%s" aria-label="%s — %s" data-chart-hint="%s">'
             '<circle class="chart__star-hit" cx="%d" cy="%d" r="31"/>'
             '<circle class="chart__star-focus" cx="%d" cy="%d" r="23"/>'
             '<circle class="chart__star-halo" cx="%d" cy="%d" r="17"/>'
@@ -402,12 +418,12 @@ def chart_svg(base):
             '<rect class="chart__label-plate" x="%s" y="%s" width="%s" height="%s" rx="2"/>'
             '<text class="chart__star-label" x="%d" y="%d" text-anchor="middle">%s</text>'
             '</a>'
-            % (url, esc(aria), x, y, x, y, x, y, sparkle_d(x, y, 7.5), px, py, pw, ph, x, y + 33, esc(label))
+            % (url, esc(label), esc(aria), esc(hint), x, y, x, y, x, y, sparkle_d(x, y, 7.5), px, py, pw, ph, x, y + 33, esc(label))
         )
 
     return (
         '<nav class="chart chart--compact" aria-label="星图导航">\n'
-        '  <svg class="chart__svg" viewBox="0 0 400 354" role="group" aria-label="夜航星图：三颗编号星分别通向夜航手记、观测档案与关于我。">\n'
+        '  <svg class="chart__svg" viewBox="0 0 400 354" role="group" aria-label="夜航星图：三颗编号星分别通向夜航手记、观测档案与本站说明。">\n'
         '    <title>夜航星图：三颗星，三个去处</title>\n'
         '    <g class="chart__rotor" aria-hidden="true">\n'
         '      <circle class="chart__ring" cx="200" cy="176" r="154"/>\n'
@@ -431,7 +447,7 @@ def chart_svg(base):
          '    </g>\n'
          '    %s\n'
         '  </svg>\n'
-        '  <p class="chart__cap"><span>FIG. 01 — THREE STARS</span><span class="chart__cap-label">点一颗星，去往下一站 ↘</span></p>\n'
+        '  <p class="chart__cap"><span>FIG. 01 — THREE STARS</span><span class="chart__cap-label">点一颗星出发；悬停或聚焦看提示 ↘</span></p>\n'
         '</nav>'
         % ("\n        ".join(ticks), stars, "\n    ".join(links))
     )
@@ -504,10 +520,10 @@ def note_cards(notes, base):
         slug = n["slug"]
         cards.append(
             '<article class="log-card">\n'
-            '  <a class="log-card__link" href="%s/notes/%s/" aria-labelledby="note-title-%s">\n'
+            '  <a class="log-card__link" href="%s/notes/%s/">\n'
             '    <span class="log-card__cover%s" aria-hidden="true">%s</span>\n'
             '    <span class="log-card__body">\n'
-            '      <span class="log-card__meta"><span class="log-card__no">%s</span><span>%s</span>%s</span>\n'
+            '      <span class="log-card__meta"><span class="log-card__no">%s</span><span>%s</span></span>\n'
             '      <h3 class="log-card__title" id="note-title-%s">%s</h3>\n'
             '      <span class="log-card__excerpt">%s</span>\n'
             '      <span class="log-card__foot"><span><time datetime="%s">%s</time> · %s 阅读</span>'
@@ -515,8 +531,8 @@ def note_cards(notes, base):
             '    </span>\n'
             '  </a>\n'
             '</article>'
-            % (base, slug, esc(slug), " log-card__cover--" + esc(n.get("cover", "")), note_cover_svg(n),
-               esc(n.get("number", "")), esc(n.get("category", "")), sample_tag(n, "示例手记", "log-card__sample"),
+            % (base, slug, " log-card__cover--" + esc(n.get("cover", "")), note_cover_svg(n),
+               esc(n.get("number", "")), esc(n.get("category", "")),
                esc(slug), esc(n["title"]), esc(n.get("excerpt", "")), esc(n["date_iso"]), esc(n["date"]),
                esc(n.get("reading", "")))
         )
@@ -552,20 +568,24 @@ def kit_plate_svg():
     )
 
 
-def download_buttons(d):
+def download_buttons(d, with_hash=False):
     out = []
     for item in d.get("downloads", []):
-        label = "下载 %s 版 %s（%s）" % (item["platform"], item["format"], item["size"])
-        out.append(
-            '<a class="dl-btn" href="%s/assets/downloads/%s" download="%s" aria-label="%s">'
+        btn = (
+            '<a class="dl-btn" href="%s/assets/downloads/%s" download="%s">'
+            '<span class="sr-only">下载</span>'
             '<span class="dl-btn__platform">%s</span>'
             '<span class="dl-btn__req">%s</span>'
             '<span class="dl-btn__format">%s</span>'
             '<span class="dl-btn__size">%s <span class="dl-btn__arrow" aria-hidden="true">↓</span></span>'
             '</a>'
-            % (BASE, esc(item["file"]), esc(item["file"]), esc(label), esc(item["platform"]),
+            % (BASE, esc(item["file"]), esc(item["file"]), esc(item["platform"]),
                esc(item.get("req", "")), esc(item["format"]), esc(item["size"]))
         )
+        if with_hash:
+            tail = '<p class="kit-card__hash"><span>SHA-256</span> <code>%s</code></p></div>' % esc(item["sha256"])
+            btn = '<div class="kit-card__download">' + btn + tail
+        out.append(btn)
     return "\n".join(out)
 
 
@@ -579,32 +599,15 @@ def download_card(d):
         '  <figure class="kit-plate">%s<figcaption>成绩排版示意 · 原创绘制，不是软件截图</figcaption></figure>\n'
         '  <p class="kit-card__summary">%s</p>\n'
         '  <ul class="kit-card__flags" aria-label="功能标签">%s</ul>\n'
+        '  <p class="kit-card__alert" role="note"><strong>Android 版是自签名 APK。</strong> 安装时可能提示发布者不明，请先核对下面的 SHA-256，再决定是否安装。</p>\n'
         '  <div class="kit-card__actions">\n%s\n  </div>\n'
         '  <p class="kit-card__fine">第三方非官方工具 · 请只用它整理和分享自己的成绩</p>\n'
         '  <a class="kit-card__more" href="%s/downloads/%s/"><span>安装步骤、数据来源与校验值</span> <span aria-hidden="true">↗</span></a>\n'
         '</article>'
         % (esc(d.get("number", "")), esc(d.get("version", "")), esc(d["title"]), esc(d.get("subtitle", "")),
            esc(d.get("package", "")), kit_plate_svg(), esc(d.get("home_summary", "")), flags,
-           download_buttons(d), BASE, esc(d["slug"]))
+           download_buttons(d, with_hash=True), BASE, esc(d["slug"]))
     )
-
-
-def sample_tag(entry, label, css="tag tag--sample"):
-    """Small inline marker for sample content; disappears for real entries."""
-    if not entry.get("sample"):
-        return ""
-    if not css:
-        return '<span>%s</span>' % label
-    return '<span class="%s">%s</span>' % (css, label)
-
-
-def sample_banner(entry, label):
-    """Full-width notice shown above sample entries; omitted once sample is false."""
-    if not entry.get("sample"):
-        return ""
-    return ('<div class="wrap"><aside class="sample-banner" role="note" aria-label="关于示例内容">'
-            '<span class="sample-banner__k">%s</span><p>%s</p></aside></div>'
-            % (label, esc(entry.get("sample_note", ""))))
 
 
 def toc_html(body):
@@ -659,7 +662,7 @@ def pager_html(entries, index, kind):
 def build_home():
     head = head_extra(
         og_title="长夜临空 EvernightSky — 夜航观测手记",
-        og_description="上海高二在读。把夜航手记和观测档案摊成三栏：读设计笔记，带走一个刚做完的小工具。",
+        og_description="上海高二学生长夜临空（EvernightSky）的个人站：读设计与制作手记，下载本地运行的 CHUNITHM B30 成绩图生成器。",
         og_image="assets/og/home.jpg",
         og_image_alt="深墨蓝夜色上的星图与「长夜临空」四个大字，橙色的四芒星标注着 EvernightSky。",
         canonical=abs_url("/"),
@@ -696,7 +699,10 @@ def build_home():
         "brand_mark": BRAND_MARK,
         "name": SITE["name"],
         "latin": SITE["latin"],
-        "year": UPDATED[:4],
+        "year": str(dt.date.today().year),
+        "github_url": GITHUB_URL,
+        "github_handle": GITHUB_HANDLE,
+        "github_icon": GITHUB_ICON,
     }
     return full_page(
         "home", ctx, "home",
@@ -737,7 +743,7 @@ def build_download_pages():
                     "author": {"@id": PERSON_ID},
                     "image": abs_url("/" + d["og_image"]),
                 },
-                breadcrumb_ld([("首页", abs_url("/")), ("观测档案", abs_url("/#download")), (d["title"], page_url)]),
+                breadcrumb_ld([("首页", abs_url("/")), ("观测档案", abs_url("/#work")), (d["title"], page_url)]),
             ],
         )
         facts = "\n".join(
@@ -798,8 +804,7 @@ def build_note_pages():
         ctx = {
             "title": n["title"], "note_no": num, "category": n.get("category", ""),
             "title_break": title_break, "deck": n.get("deck", ""), "date_iso": n["date_iso"],
-            "date": n["date"], "reading": n.get("reading", ""), "sample_note": n.get("sample_note", ""),
-            "sample_tag": sample_tag(n, "示例手记"), "sample_banner": sample_banner(n, "示例手记"),
+            "date": n["date"], "reading": n.get("reading", ""),
             "toc": toc_html(n["body"]), "body": n["body"], "pager": pager_html(ordered, i, "notes"),
         }
         pages["notes/%s/index.html" % n["slug"]] = full_page(
@@ -811,24 +816,25 @@ def build_note_pages():
 
 def build_about():
     head = head_extra(
-        og_title="关于我，和这个站 — 长夜临空 EvernightSky",
-        og_description="长夜临空（EvernightSky），上海的高二学生。这个站为什么叫夜航观测手记，以及怎么写信给我。",
+        og_title="关于这个站，不写自传 — 长夜临空 EvernightSky",
+        og_description="长夜临空（EvernightSky）的个人站说明：这里现在有什么、怎样通过 GitHub Issues 联系，以及页面与图形的做法。",
         og_image="assets/og/about.jpg",
-        og_image_alt="「关于我，和这个站」的分享图：暖纸色底上的标题，右侧是一枚带刻度的罗盘星图，下方写着坐标 31.23°N / 121.47°E · SHANGHAI。",
+        og_image_alt="「关于这个站，不写自传」的分享图：暖纸色底上的标题，右侧是一枚带刻度的罗盘星图，下方写着坐标 31.23°N / 121.47°E · SHANGHAI。",
         canonical=abs_url("/about/"),
         jsonld=[
             {"@context": "https://schema.org", "@graph": [person_ld(include_address=True)]},
-            breadcrumb_ld([("首页", abs_url("/")), ("关于我", abs_url("/about/"))]),
+            breadcrumb_ld([("首页", abs_url("/")), ("本站说明", abs_url("/about/"))]),
         ],
     )
     ctx = {
         "updated": UPDATED, "updated_display": UPDATED_DISPLAY,
-        "email": EMAIL, "email_note": EMAIL_NOTE,
+        "github_url": GITHUB_URL, "github_handle": GITHUB_HANDLE, "github_icon": GITHUB_ICON,
+        "contact_url": CONTACT_URL, "contact_label": CONTACT_LABEL, "contact_note": CONTACT_NOTE,
     }
     return full_page(
         "about", ctx, "about",
-        "关于我和这个站｜长夜临空 EvernightSky",
-        "长夜临空（EvernightSky），上海的高二学生。这里说说我是谁、为什么叫这个名字，以及这个站会有什么。",
+        "关于这个站，不写自传｜长夜临空 EvernightSky",
+        "长夜临空（EvernightSky）的个人站说明：这里现在有什么、怎样通过 GitHub Issues 联系，以及页面与图形的做法。",
         head,
     )
 

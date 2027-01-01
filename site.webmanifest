@@ -1,7 +1,7 @@
 {
   "name": "夜航观测手记 · EvernightSky",
   "short_name": "夜航手记",
-  "description": "长夜临空（EvernightSky）的个人主页：上海高二在读。写夜航手记，也做一点网页和小工具。",
+  "description": "长夜临空（EvernightSky），上海高二在读。写网页设计与制作手记，也做可下载的小工具——CHUNITHM B30 成绩图生成器。",
   "lang": "zh-CN",
   "start_url": "/",
   "scope": "/",
